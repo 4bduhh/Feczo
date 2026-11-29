@@ -1643,6 +1643,45 @@
 #saasChatBody .ai-msg-bubble .mini-stat{display:inline-flex !important;white-space:normal;min-width:0;margin:2px 3px 2px 0}
 .sx-chat-card .ai-chat-head>div{min-width:0}.sx-chat-card .ai-online{flex-wrap:wrap;white-space:normal;text-align:center;line-height:1.35}
 @media (max-width:1000px){.sx-grid{grid-template-columns:minmax(0,1fr)}.sx-tabs{display:flex}.sx-chat-col{display:none;position:static}#saas.sx-show-chat .sx-chat-col{display:block}#saas.sx-show-chat .sx-main{display:none}.sx-chat-card.glass-card{height:calc(var(--vvh,100dvh) - 230px)}}
+.sx-idea{--t:#1E6BFF;--tr:30,107,255;position:relative;overflow:hidden;padding:1.1rem 1.2rem;transition:transform .2s,box-shadow .2s}
+.sx-idea.hot{--t:#FF6B3D;--tr:255,107,61}.sx-idea.high{--t:#EE5D50;--tr:238,93,80}.sx-idea.medium{--t:#FFB100;--tr:255,177,0}.sx-idea.low{--t:#19D3FF;--tr:25,211,255}
+.sx-idea:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(var(--tr),.22)}
+.sx-idea::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--t),transparent)}
+.sx-idea::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(var(--tr),.28),transparent 70%);pointer-events:none}
+.sx-idea>*{position:relative;z-index:1}
+.sx-itop{display:flex;gap:.8rem;align-items:flex-start}.sx-itop h4{margin:0;font-size:1.05rem}
+.sx-bulb{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(var(--tr),.18);color:var(--t);font-size:1.1rem;box-shadow:0 0 18px rgba(var(--tr),.35)}
+.sx-stage{margin-left:auto;white-space:nowrap;font-size:.7rem;font-weight:700;padding:.25rem .65rem;border-radius:99px;background:rgba(var(--tr),.16);color:var(--t);border:1px solid rgba(var(--tr),.4)}
+.sx-ilabel{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:700;margin-top:.7rem}.sx-itext{font-size:.86rem;line-height:1.45;margin-top:.15rem}
+.sx-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}.sx-tags span{font-size:.72rem;padding:.2rem .6rem;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--border)}
+.sx-stages{grid-column:1/-1;display:flex;gap:.5rem;flex-wrap:wrap}.sx-stages span{font-size:.75rem;padding:.35rem .8rem;border-radius:99px;border:1px solid var(--border);background:rgba(255,255,255,.04)}
+.sx-mrr.glass-card{position:relative;overflow:hidden;display:block;min-height:310px;padding:1.6rem 1.7rem;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#050818;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.sx-mrr.glass-card::before{content:none}
+.sx-mrr.glass-card::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,24,.82) 0%,rgba(4,8,24,.55) 38%,transparent 68%);pointer-events:none;filter:none;animation:none;width:auto;height:auto;border-radius:0;right:0;bottom:0}
+.sx-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sx-mrr-t{position:relative;z-index:2;max-width:52%}
+.sx-mrr small{letter-spacing:.14em;color:#c9d4ff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sx-mrr .v{font-size:2.9rem;line-height:1.1;background:linear-gradient(90deg,#fff,#ffe6a3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 14px rgba(255,210,122,.35))}
+.sx-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 .3rem}.sx-pills span{font-size:.74rem;font-weight:600;padding:.28rem .75rem;border-radius:99px;background:rgba(8,12,32,.55);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sx-pills span i{margin-right:.35rem;color:#ffd27a}
+.sx-hint{font-size:.74rem;color:#b9c4f0;margin:.2rem 0 .1rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}.sx-hint i{color:#ffd27a;margin-right:.3rem}
+@keyframes sxTw{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes sxFl{0%,90%,100%{opacity:1}93%{opacity:.2}96%{opacity:.85}}
+@keyframes sxDrift{from{transform:translateX(-260px)}to{transform:translateX(1160px)}}
+@keyframes sxCarL{from{transform:translateX(-90px)}to{transform:translateX(1000px)}}
+@keyframes sxCarR{from{transform:translateX(1000px)}to{transform:translateX(-90px)}}
+.sx-mrr.glass-card{min-height:290px}
+.sx-yr{font-size:.8rem;font-weight:600;color:#c9d4ff;margin-top:-.15rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sx-pills{margin:.8rem 0 .2rem}.sx-pills span.warn{border-color:rgba(255,177,0,.6);background:rgba(255,177,0,.16)}.sx-pills span.warn i{color:#ffb100}
+.sx-mrr .pa-btns{flex-wrap:nowrap;margin-top:1rem}.sx-mrr .pa-btns button{padding:.5rem .95rem;border-radius:12px;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:rgba(8,12,32,.55);border:1px solid rgba(255,255,255,.16)}.sx-mrr .pa-btns button.go{background:linear-gradient(135deg,#1E6BFF,#19D3FF);border:0;box-shadow:0 6px 18px rgba(30,107,255,.4)}
+@media (max-width:700px){.sx-mrr.glass-card{min-height:300px;padding:1.1rem}.sx-mrr .v{font-size:2.4rem}.sx-mrr .pa-btns button{padding:.5rem .7rem;font-size:.76rem}}
+@keyframes sxNeon{0%,90%,100%{opacity:1}92%{opacity:.6}94%{opacity:1}96%{opacity:.75}}
+.sx-neon{animation:sxNeon 5s infinite}
+@keyframes sxBlink{0%,60%{opacity:1}70%,100%{opacity:.1}}
+.sx-st{animation:sxTw 3s ease-in-out infinite}.sx-fl{animation:sxFl 8s linear infinite}.sx-cloud,.sx-bird{animation:sxDrift linear infinite}
+.sx-car{animation:sxCarL linear infinite}.sx-car.r{animation-name:sxCarR}.sx-blink{animation:sxBlink 1.6s infinite}
+@media (prefers-reduced-motion:reduce){.sx-scene *{animation:none !important}}
+@media (max-width:700px){.sx-mrr-t{max-width:100%}.sx-mrr.glass-card{min-height:340px;padding:1.2rem}.sx-mrr .v{font-size:2.3rem}.sx-mrr.glass-card::after{background:linear-gradient(180deg,rgba(4,8,24,.8) 0%,rgba(4,8,24,.45) 55%,transparent 85%)}}
         @media (max-width:560px){.mnt-grid{grid-template-columns:1fr}.mnt-box .row2{grid-template-columns:1fr}}
 </style>
 <style id="fz-curtain-css">
@@ -3161,6 +3200,7 @@
         const REMIND_MIN = { '15 minutes': 15, '30 minutes': 30, '1 hour': 60, '1 day': 1440 };
         const DOM_REG = { 'GoDaddy': 'https://dcc.godaddy.com/domains', 'Namecheap': 'https://ap.www.namecheap.com/domains/list/', 'Hostinger': 'https://hpanel.hostinger.com/domains', 'BigRock': 'https://www.bigrock.in/', 'Cloudflare': 'https://dash.cloudflare.com/', 'Squarespace (Google Domains)': 'https://domains.squarespace.com/', 'Porkbun': 'https://porkbun.com/account/domainsSpeedy', 'Vercel': 'https://vercel.com/dashboard/domains', 'Netlify': 'https://app.netlify.com/', 'Other': '' };
         let domErr = '';
+        const SAAS_STAGES = ['Idea', 'Researching', 'Building', 'Launched', 'Dropped'];
         const SAAS_ICON = { Gym: 'fa-dumbbell', Salon: 'fa-scissors', School: 'fa-graduation-cap', Clinic: 'fa-stethoscope', Restaurant: 'fa-utensils', Retail: 'fa-store', Other: 'fa-cube' };
         const MODULES = {
             employees: {
@@ -3529,11 +3569,31 @@
                 sync() { domErr = ''; renderDomains(); },
                 onError(err) { domSetupError(err); }
             },
+            saas_ideas: {
+                table: 'saas_ideas', tbody: 'saas-ideas-body', colCount: 1, customRender: true,
+                fields: [
+                    { key: 'title', label: 'Idea / product name', type: 'text', required: true, placeholder: 'e.g. Feczo Tuition Manager' },
+                    { key: 'category', label: 'Category', type: 'select', get options() { return saasCats(); }, default: () => 'Other' },
+                    { key: 'category_custom', label: 'Type your category', type: 'text', placeholder: 'e.g. Pharmacy, Tuition, Hotel' },
+                    { key: 'problem', label: 'What problem does it solve?', type: 'textarea', placeholder: 'e.g. Tuition centres track fees in notebooks and miss payments' },
+                    { key: 'target', label: 'Who will buy it?', type: 'text', placeholder: 'e.g. Tuition centres, 50 to 300 students' },
+                    { key: 'features', label: 'Key features (one per line)', type: 'textarea' },
+                    { key: 'est_price', label: 'Expected starting price (₹)', type: 'number' },
+                    { key: 'effort', label: 'Build effort', type: 'select', options: ['Small (1-2 weeks)', 'Medium (1-2 months)', 'Large (3+ months)'], default: () => 'Medium (1-2 months)' },
+                    { key: 'priority', label: 'Priority', type: 'select', options: ['Hot', 'High', 'Medium', 'Low'], default: () => 'Medium' },
+                    { key: 'stage', label: 'Stage', type: 'select', options: SAAS_STAGES, default: () => 'Idea' },
+                    { key: 'note', label: 'Extra notes / competitors / links', type: 'textarea' }
+                ],
+                prepare(p) { if (p.est_price === '') p.est_price = null; saasCatFix(p); },
+                sync() { renderSaas(); },
+                onError(err) { saasErr = (err && err.message) || String(err); renderSaas(); }
+            },
             saas_products: {
                 table: 'saas_products', tbody: 'saas-table-body', colCount: 1, customRender: true,
                 fields: [
                     { key: 'name', label: 'Product name', type: 'text', required: true, placeholder: 'e.g. Feczo Gym' },
-                    { key: 'category', label: 'Category', type: 'select', options: Object.keys(SAAS_ICON), default: () => 'Gym' },
+                    { key: 'category', label: 'Category', type: 'select', get options() { return saasCats(); }, default: () => 'Gym' },
+                    { key: 'category_custom', label: 'Type your category', type: 'text', placeholder: 'e.g. Pharmacy, Tuition, Hotel' },
                     { key: 'tagline', label: 'One-line pitch', type: 'text', placeholder: 'Members, fees and attendance in one app' },
                     { key: 'features', label: 'Features (one per line)', type: 'textarea', placeholder: 'Member management\nFee reminders\nAttendance' },
                     { key: 'model', label: 'Selling model', type: 'select', options: ['Subscription', 'One-time + paid updates'], default: () => 'Subscription' },
@@ -3547,7 +3607,7 @@
                     { key: 'status', label: 'Status', type: 'select', options: ['Live', 'Building', 'Paused'], default: () => 'Live' },
                     { key: 'note', label: 'Note', type: 'textarea' }
                 ],
-                prepare(p) { ['start_price', 'cycle_price', 'install_fee', 'update_fee'].forEach(k => { if (p[k] === '') p[k] = null; }); if (!p.cycle_months) p.cycle_months = 3; },
+                prepare(p) { ['start_price', 'cycle_price', 'install_fee', 'update_fee'].forEach(k => { if (p[k] === '') p[k] = null; }); if (!p.cycle_months) p.cycle_months = 3; saasCatFix(p); },
                 sync() { saasErr = ''; renderSaas(); },
                 onError(err) { saasErr = (err && err.message) || String(err); renderSaas(); }
             },
@@ -5191,6 +5251,46 @@
         const saasSubMrr = s => saasLive(s) && saasIsSub(s) && s.status === 'Active' ? (Number(s.amount) || 0) / (s.cycle_months || 1) : 0;
         const saasMrr = () => saasSubs().reduce((a, s) => a + saasSubMrr(s), 0);
         const saasCollected = s => (Number(s.install_paid) || 0) + (Number(s.total_paid) || 0) + (Number(s.updates_total) || 0);
+        const saasIdeas = () => moduleCache.saas_ideas || [];
+        function saasIdeaCard(i) {
+            const pr = String(i.priority || 'Medium').toLowerCase(), feats = String(i.features || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 5);
+            const ico = pr === 'hot' ? 'fa-fire' : 'fa-lightbulb', next = SAAS_STAGES[Math.min(SAAS_STAGES.indexOf(i.stage || 'Idea') + 1, 3)], open = i.stage !== 'Launched' && i.stage !== 'Dropped';
+            return `<div class="glass-card sx-idea ${pr}"><div class="sx-itop"><div class="sx-bulb"><i class="fa-solid ${ico}"></i></div><div style="min-width:0"><h4>${escapeHtml(i.title)}</h4><div class="mnt-sub">${escapeHtml(i.category || 'Other')} · ${escapeHtml(i.priority || 'Medium')} priority</div></div><span class="sx-stage">${escapeHtml(i.stage || 'Idea')}</span></div>
+                ${i.problem ? `<div class="sx-ilabel">Problem it solves</div><div class="sx-itext">${escapeHtml(i.problem)}</div>` : ''}
+                ${i.target ? `<div class="sx-ilabel">Who will buy</div><div class="sx-itext">${escapeHtml(i.target)}</div>` : ''}
+                ${feats.length ? `<div class="sx-tags">${feats.map(f => `<span>${escapeHtml(f)}</span>`).join('')}</div>` : ''}
+                <div class="mnt-meta"><div><span>Starting price</span><b>${i.est_price ? fmtMoney(i.est_price) : '—'}</b></div><div><span>Build effort</span><b>${escapeHtml(i.effort || '—')}</b></div></div>
+                ${i.note ? `<div class="fol-note">${escapeHtml(i.note)}</div>` : ''}
+                <div class="mnt-btns">${open ? `<button class="main" data-saas="idpromote" data-id="${i.id}"><i class="fa-solid fa-rocket"></i> Make product</button><button data-saas="idnext" data-id="${i.id}" title="Move to ${next}"><i class="fa-solid fa-forward"></i> ${next}</button>` : ''}<button data-saas="idedit" data-id="${i.id}"><i class="fa-solid fa-pen"></i></button><button class="danger" data-saas="iddel" data-id="${i.id}"><i class="fa-solid fa-trash"></i></button></div></div>`;
+        }
+        function saasIdeasHtml(q) {
+            const all = saasIdeas(), rank = { hot: 0, high: 1, medium: 2, low: 3 };
+            const l = all.filter(i => !q || mntNorm([i.title, i.category, i.problem, i.target, i.features, i.note].join(' ')).includes(q)).sort((a, b) => (rank[String(a.priority).toLowerCase()] ?? 2) - (rank[String(b.priority).toLowerCase()] ?? 2));
+            const bar = `<div class="sx-stages">${SAAS_STAGES.map(st => `<span>${st} <b>${all.filter(i => (i.stage || 'Idea') === st).length}</b></span>`).join('')}</div>`;
+            return bar + (l.length ? l.map(saasIdeaCard).join('') : '<div class="mnt-empty">No ideas yet.<br>Got a SaaS idea (gym, tuition, clinic, billing...)? Tap <b>New idea</b> and note the problem, who will buy it and the price. Promote it to a product when you start building.</div>');
+        }
+        async function saasIdeaAct(a, id) {
+            const i = saasIdeas().find(x => String(x.id) === String(id)); if (!i) return;
+            if (a === 'idedit') return openEditModal('saas_ideas', id);
+            if (a === 'iddel') return deleteRecord('saas_ideas', id);
+            if (a === 'idnext') { const n = SAAS_STAGES[Math.min(SAAS_STAGES.indexOf(i.stage || 'Idea') + 1, 3)], r = await sb.from('saas_ideas').update({ stage: n }).eq('id', id); if (r.error) return showToast(r.error.message, 'info'); showToast('Moved to ' + n); return loadModule('saas_ideas'); }
+            if (a === 'idpromote') {
+                if (saasProd(i.title) && !confirm('A product named ' + i.title + ' already exists. Add another?')) return;
+                const r = await sb.from('saas_products').insert({ name: i.title, category: i.category || 'Other', tagline: String(i.problem || '').slice(0, 90) || null, features: i.features || null, model: 'Subscription', start_price: i.est_price || null, cycle_months: 3, version: '1.0', status: 'Building' });
+                if (r.error) return showToast(r.error.message, 'info');
+                await sb.from('saas_ideas').update({ stage: 'Building' }).eq('id', id); showToast('Added to Products as Building. Set the real prices in Edit.');
+                SAAS.tab = 'products'; loadModule('saas_products'); loadModule('saas_ideas');
+            }
+        }
+        const SAAS_BASE_CATS = ['Gym', 'Salon', 'School', 'Clinic', 'Restaurant', 'Retail'];
+        function saasCats() { const x = new Set(); [...saasProds(), ...saasIdeas()].forEach(r => { const c = String(r.category || '').trim(); if (c && c !== 'Other' && !SAAS_BASE_CATS.includes(c)) x.add(c); }); return [...SAAS_BASE_CATS, ...x, 'Other']; }
+        function saasCatFix(p) { if (p.category === 'Other') { const c = String(p.category_custom || '').trim(); if (c) p.category = c.charAt(0).toUpperCase() + c.slice(1); } delete p.category_custom; }
+        function saasCatInit() {
+            const sel = document.getElementById('crud_category'), cu = document.getElementById('crud_category_custom'); if (!sel || !cu || sel.dataset.sxb) return; sel.dataset.sxb = 1;
+            const g = cu.closest('.form-group'), upd = ev => { g.style.display = sel.value === 'Other' ? '' : 'none'; if (ev && sel.value === 'Other') cu.focus(); };
+            sel.addEventListener('change', upd); upd();
+        }
+        (function () { const f = document.getElementById('crudForm'); if (f) new MutationObserver(saasCatInit).observe(f, { childList: true }); })();
         function saasPriceLine(p) {
             const m = p.cycle_months || 3, cp = p.cycle_price || p.start_price || 0;
             if (!saasIsSub(p)) return fmtMoney(p.install_fee || p.start_price || 0) + ' install' + (p.update_fee ? ' + ' + fmtMoney(p.update_fee) + ' per update' : '');
@@ -5234,6 +5334,84 @@
                 <div class="mnt-meta"><div><span>${saasIsSub(s) ? 'Pays' : 'Billing'}</span><b>${saasIsSub(s) ? fmtMoney(s.amount || 0) + ' / ' + (s.cycle_months || 3) + ' mo' : 'One-time + updates'}</b></div><div><span>Next due</span><b>${s.next_due ? fmtDate(s.next_due) : '—'}</b></div><div><span>Install paid</span><b>${s.install_paid ? fmtMoney(s.install_paid) : '—'}</b></div><div><span>Collected so far</span><b>${fmtMoney(saasCollected(s))}</b></div></div>
                 ${s.note ? `<div class="fol-note">${escapeHtml(s.note)}</div>` : ''}<div class="mnt-btns">${btns}</div></div>`;
         }
+        function saasRng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+        function saasScene(P, S) {
+            const now = new Date(), h = now.getHours() + now.getMinutes() / 60, R = saasRng(11), G = 262;
+            const ph = h >= 7 && h < 17 ? 'day' : h >= 5 && h < 7 ? 'dawn' : h >= 17 && h < 19.5 ? 'dusk' : 'night';
+            const sky = { day: ['#2a7de1', '#a5defa'], dawn: ['#3b3f8f', '#ffa07a'], dusk: ['#2c2874', '#ff7a59'], night: ['#030717', '#1b2a63'] }[ph];
+            const bf = { day: '#2d3d70', dawn: '#2c2a60', dusk: '#251f4c', night: '#0b1230' }[ph], bf2 = { day: '#3d4f88', dawn: '#3b3672', dusk: '#322a5e', night: '#16204a' }[ph], far = { day: '#4f69a8', dawn: '#4b4688', dusk: '#3a3068', night: '#0a1027' }[ph];
+            const dark = ph === 'night' || ph === 'dusk';
+            const sd = { day: '#1f2b52', dawn: '#1d1b45', dusk: '#18153a', night: '#070b1f' }[ph], tp = { day: '#7a90cc', dawn: '#6f64a6', dusk: '#574b84', night: '#2a3870' }[ph];
+            let o = `<defs><linearGradient id="sxSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+                <radialGradient id="sxSun"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+                <radialGradient id="sxMoon"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".6"/><stop offset="1" stop-color="#9db4ff" stop-opacity="0"/></radialGradient>
+                <radialGradient id="sxLamp"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+                <linearGradient id="sxBld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bf2}"/><stop offset="1" stop-color="${bf}"/></linearGradient>
+                <linearGradient id="sxSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sd}"/><stop offset="1" stop-color="${bf}" stop-opacity=".9"/></linearGradient>
+                <linearGradient id="sxShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+                <linearGradient id="sxGOff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${dark ? '#3a4d9a' : '#bfdcff'}" stop-opacity=".55"/><stop offset="1" stop-color="${dark ? '#121a45' : '#6f93d6'}" stop-opacity=".6"/></linearGradient>
+                <linearGradient id="sxGOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c4"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+                <linearGradient id="sxShop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeebb"/><stop offset="1" stop-color="#ffa94d"/></linearGradient>
+                <linearGradient id="sxFog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[1]}" stop-opacity="0"/><stop offset="1" stop-color="${sky[1]}" stop-opacity=".3"/></linearGradient>
+                <filter id="sxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <rect width="900" height="300" fill="url(#sxSky)"/>`;
+            if (dark) for (let i = 0; i < (ph === 'night' ? 55 : 18); i++) o += `<circle class="sx-st" cx="${(R() * 900).toFixed(0)}" cy="${(R() * 170).toFixed(0)}" r="${(0.5 + R() * 1.1).toFixed(1)}" fill="#fff" style="animation-delay:${(R() * 3).toFixed(1)}s;animation-duration:${(2 + R() * 3).toFixed(1)}s"/>`;
+            if (h >= 6 && h < 18) { const t = (h - 6) / 12, x = 70 + t * 760, y = 235 - Math.sin(Math.PI * t) * 190; o += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="70" fill="url(#sxSun)"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="17" fill="#fff4b8"/>`; }
+            else { const t = ((h - 18 + 24) % 24) / 12, x = 70 + t * 760, y = 235 - Math.sin(Math.PI * t) * 175; o += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="58" fill="url(#sxMoon)"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="15" fill="#eef2ff"/><circle cx="${(x - 4).toFixed(0)}" cy="${(y - 3).toFixed(0)}" r="3" fill="#cdd6f5"/><circle cx="${(x + 5).toFixed(0)}" cy="${(y + 5).toFixed(0)}" r="2" fill="#cdd6f5"/>`; }
+            [[40, 0.9, 70, -10], [95, 1.3, 95, -45], [150, 0.7, 55, -30]].forEach(c => { o += `<g class="sx-cloud" style="animation-duration:${c[2]}s;animation-delay:${c[3]}s"><g transform="translate(0,${c[0]}) scale(${c[1]})" fill="#fff" opacity="${dark ? 0.09 : 0.42}"><ellipse cx="0" cy="0" rx="46" ry="11"/><ellipse cx="-18" cy="-8" rx="24" ry="12"/><ellipse cx="14" cy="-10" rx="28" ry="13"/></g></g>`; });
+            if (!dark) [[70, 30, -2], [105, 36, -14], [60, 42, -22]].forEach(b => { o += `<g class="sx-bird" style="animation-duration:${b[1]}s;animation-delay:${b[2]}s"><path d="M0 ${b[0]} q5 -6 10 0 q5 -6 10 0" stroke="#1c2450" fill="none" stroke-width="1.6" stroke-linecap="round"/></g>`; });
+            let fx = -10; while (fx < 900) { const w = 30 + R() * 34, bh = 45 + R() * 85; o += `<rect x="${fx.toFixed(0)}" y="${(G - bh).toFixed(0)}" width="${w.toFixed(0)}" height="${bh.toFixed(0)}" fill="${far}"/>`; for (let k = 0; k < 4; k++) o += `<rect x="${(fx + 4 + R() * (w - 12)).toFixed(0)}" y="${(G - bh + 6 + R() * (bh - 14)).toFixed(0)}" width="3" height="4" fill="#ffd27a" opacity="${dark ? 0.4 : 0.1}"/>`; fx += w + 3 + R() * 8; }
+            o += `<rect y="${G - 95}" width="900" height="95" fill="url(#sxFog)"/>`;
+            const ICONS = [[/gym|fit|yoga|sport/, 'M2 8h12M4.4 4.6v6.8M11.6 4.6v6.8M1.4 6.4v3.2M14.6 6.4v3.2'], [/salon|spa|beauty|barber|parlou?r/, 'M2 4a2 2 0 104 0a2 2 0 10-4 0M2 12a2 2 0 104 0a2 2 0 10-4 0M5.6 5.4L14 12.4M5.6 10.6L14 3.6'], [/school|tuition|coach|academy|college|class/, 'M1 6l7-3.4L15 6l-7 3.4zM4 8.2v3c2 1.6 6 1.6 8 0v-3M15 6v4.5'], [/clinic|hospital|medic|pharm|dental|doctor|health/, 'M8 2v12M2 8h12'], [/restaurant|hotel|cafe|food|bakery|kitchen|canteen/, 'M4 2v5M2.4 2v3.6a1.6 1.6 0 003.2 0V2M4 7.2V14M11.6 14V2C9.6 3 9 5.6 9 8h2.6'], [/retail|shop|store|mart|billing|pos|super|textile|jewel/, 'M3 5.2h10l-1 8.8H4zM5.8 5.2a2.2 2.2 0 014.4 0']];
+            const icoOf = t => { const m = ICONS.find(c => c[0].test(String(t || '').toLowerCase())); return m ? m[1] : 'M3 14V3h6v11M9 6h4v8M5 5.5h2M5 8h2M5 10.5h2M14 14H2'; };
+            const items = P.length ? P.slice(0, 6).map((p, i) => ({ n: p.name, cat: (p.category || '') + ' ' + p.name, c: S.filter(x => x.product === p.name && saasLive(x)).length, i })) : [0, 1, 2].map(i => ({ n: 'Add product', cat: '', c: 0, ph: 1, i }));
+            const NEON = ['#ff5ea8', '#19d3ff', '#ffb347', '#7dff9b', '#b48cff', '#ff7a59'];
+            const dims = items.map(it => ({ bw: Math.round(58 + Math.min(it.c, 16) * 1.7), bh: it.ph ? 70 + it.i * 10 : Math.round(Math.min(205, 80 + it.c * 9)) }));
+            const gap = 26, dp = 12, sk = dp * 0.6; let cx = 884 - dims.reduce((a, d) => a + d.bw + gap, -gap), lit = '', tall = { h: 0, x: 0 };
+            items.forEach((it, k) => {
+                const { bw, bh } = dims[k], x = cx, top = G - bh, c = it.c, col = it.ph ? '#7d8bc4' : NEON[it.i % NEON.length]; cx += bw + gap;
+                const cols = bw > 72 ? 4 : 3, pitch = Math.floor((bw - 16) / cols), ww = Math.min(11, pitch - 5), rows = Math.max(1, Math.floor((bh - 54) / 17) + 1), total = cols * rows, ex = c >= 18 ? 23 : c >= 10 ? 13 : 0, sgY = top - ex - 24;
+                if (bh + ex + 24 > tall.h) tall = { h: bh + ex + 24, x: x + bw / 2 };
+                const Rw = saasRng([...(it.n || 'x' + it.i)].reduce((a, ch) => a * 31 + ch.charCodeAt(0) | 0, 7)), order = Array.from({ length: total }, (_, q) => q).sort(() => Rw() - 0.5), on = new Set(order.slice(0, Math.min(total, c)));
+                let g = `<g><title>${escapeHtml(it.n || 'Empty plot')}: ${c} customer(s)</title>`;
+                g += `<polygon points="${x + bw},${top} ${x + bw + dp},${top - sk} ${x + bw + dp},${G - sk} ${x + bw},${G}" fill="url(#sxSide)"/>`;
+                g += `<polygon points="${x - 2},${top - 3} ${x + bw + 2},${top - 3} ${x + bw + dp},${top - sk - 3} ${x + dp - 2},${top - sk - 3}" fill="${tp}"/>`;
+                g += `<rect x="${x}" y="${top}" width="${bw}" height="${bh}" fill="url(#sxBld)" ${it.ph ? 'opacity=".75"' : ''}/><rect x="${x}" y="${top}" width="${bw}" height="${bh}" fill="url(#sxShine)"/>`;
+                g += `<rect x="${x}" y="${top}" width="1.4" height="${bh}" fill="rgba(255,255,255,.2)"/><rect x="${x + bw - 1}" y="${top}" width="1" height="${bh}" fill="rgba(0,0,0,.35)"/>`;
+                g += `<rect x="${x - 2}" y="${top - 3}" width="${bw + 4}" height="5" fill="${bf2}"/><rect x="${x - 2}" y="${top - 3}" width="${bw + 4}" height="1.2" fill="rgba(255,255,255,.35)"/><rect x="${x - 2}" y="${top + 2}" width="${bw + 4}" height="1.6" fill="rgba(0,0,0,.3)"/>`;
+                if (c >= 10) g += `<rect x="${(x + bw * 0.15).toFixed(0)}" y="${top - 14}" width="${(bw * 0.7).toFixed(0)}" height="11" fill="${bf2}"/><rect x="${(x + bw * 0.15).toFixed(0)}" y="${top - 14}" width="${(bw * 0.7).toFixed(0)}" height="1.2" fill="rgba(255,255,255,.3)"/>`;
+                if (c >= 18) g += `<rect x="${(x + bw * 0.3).toFixed(0)}" y="${top - 24}" width="${(bw * 0.4).toFixed(0)}" height="11" fill="${bf2}"/><rect x="${(x + bw * 0.3).toFixed(0)}" y="${top - 24}" width="${(bw * 0.4).toFixed(0)}" height="1.2" fill="rgba(255,255,255,.3)"/>`;
+                if (c >= 5 && c < 10) g += `<rect x="${x + bw - 22}" y="${top - 13}" width="13" height="10" rx="2" fill="${bf}"/><rect x="${x + bw - 22}" y="${top - 13}" width="13" height="2" rx="1" fill="${bf2}"/><rect x="${x + bw - 20}" y="${top - 4}" width="2" height="4" fill="${bf}"/><rect x="${x + bw - 13}" y="${top - 4}" width="2" height="4" fill="${bf}"/>`;
+                if (c >= 1 && c < 5) g += `<rect x="${x + 8}" y="${top - 10}" width="13" height="7" rx="1" fill="${bf}"/><rect x="${x + 8}" y="${top - 10}" width="13" height="1.5" fill="${bf2}"/><circle cx="${x + 14.5}" cy="${top - 6.5}" r="2.2" fill="${sd}"/>`;
+                for (let q = 0; q < total; q++) {
+                    const wx = x + 8 + (q % cols) * pitch + (pitch - ww) / 2, wy = top + 12 + Math.floor(q / cols) * 17, isOn = on.has(q);
+                    g += `<rect x="${(wx - 1.3).toFixed(1)}" y="${wy - 1.3}" width="${ww + 2.6}" height="13.6" rx="1.5" fill="${sd}"/>`;
+                    if (isOn) lit += `<rect class="${Rw() < 0.3 ? 'sx-fl' : ''}" x="${wx}" y="${wy}" width="${ww}" height="11" rx="1" fill="url(#sxGOn)" style="animation-delay:${(Rw() * 6).toFixed(1)}s"/><rect x="${(wx + ww / 2 - 0.4).toFixed(1)}" y="${wy}" width=".8" height="11" fill="rgba(90,45,0,.35)"/>`;
+                    else g += `<rect x="${wx}" y="${wy}" width="${ww}" height="11" rx="1" fill="url(#sxGOff)"/><path d="M${wx} ${wy + 11} L${wx + ww * 0.55} ${wy} h${ww * 0.22} L${wx + ww * 0.77} ${wy + 11}z" fill="rgba(255,255,255,${dark ? 0.06 : 0.16})"/>`;
+                    g += `<rect x="${(wx - 2).toFixed(1)}" y="${wy + 11.6}" width="${ww + 4}" height="1.6" fill="${bf2}"/>`;
+                }
+                let sw = ''; for (let r = 0; r < rows; r++) for (let j = 0; j < 2; j++) { const lt = c > 0 && Rw() < 0.35; sw += `<rect x="${(2.2 + j * 5.2).toFixed(1)}" y="${12 + r * 17}" width="3.4" height="11" fill="${lt ? '#ffd27a' : 'rgba(255,255,255,.07)'}" ${lt ? 'opacity=".7"' : ''}/>`; }
+                g += `<g transform="translate(${x + bw},${top}) skewY(-31)">${sw}</g>`;
+                const shopW = bw - 12, dx = x + bw / 2 - 6;
+                g += `<rect x="${x + 6}" y="${G - 24}" width="${shopW}" height="24" fill="${sd}"/>`;
+                if (c) lit += `<rect x="${x + 8}" y="${G - 22}" width="${shopW - 4}" height="22" fill="url(#sxShop)" opacity=".9"/>`; else g += `<rect x="${x + 8}" y="${G - 22}" width="${shopW - 4}" height="22" fill="url(#sxGOff)"/>`;
+                g += `<rect x="${dx}" y="${G - 19}" width="12" height="19" fill="#05070f"/>${c ? `<rect x="${dx + 1.5}" y="${G - 17.5}" width="9" height="17.5" fill="#ffd27a" opacity=".92"/><rect x="${dx + 5.6}" y="${G - 17.5}" width=".8" height="17.5" fill="rgba(90,45,0,.5)"/>` : ''}`;
+                const aw = bw + 2, seg = 7, nseg = Math.ceil(aw / seg);
+                for (let s2 = 0; s2 < nseg; s2++) { const x0 = x - 1 + s2 * seg, x1 = Math.min(x - 1 + aw, x0 + seg); g += `<polygon points="${x0},${G - 30} ${x1},${G - 30} ${x1 + 0.7},${G - 22.5} ${x0 - 0.7},${G - 22.5}" fill="${s2 % 2 ? '#f4f6ff' : col}"/>`; }
+                g += `<rect x="${x - 1}" y="${G - 22.5}" width="${aw}" height="2" fill="rgba(0,0,0,.3)"/>`;
+                if (!it.ph) lit += `<rect x="${x + 6}" y="${top + 5}" width="${bw - 12}" height="2.4" rx="1.2" fill="${col}"/>`;
+                const sw2 = bw + 10, sx0 = x + bw / 2 - sw2 / 2, nm = String(it.n || '').slice(0, 12).toUpperCase(), tl = Math.min(nm.length * 5.4, sw2 - 26);
+                g += `<rect x="${sx0 + 9}" y="${sgY + 17}" width="2" height="7" fill="#2a3566"/><rect x="${sx0 + sw2 - 11}" y="${sgY + 17}" width="2" height="7" fill="#2a3566"/>`;
+                lit += `<g class="sx-neon"><rect x="${sx0}" y="${sgY}" width="${sw2}" height="17" rx="3.5" fill="#070b1d" stroke="${col}" stroke-width="1.4"/><g transform="translate(${sx0 + 5},${sgY + 1.1}) scale(.9)" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${icoOf(it.cat)}"/></g><text x="${sx0 + 23}" y="${sgY + 11.6}" font-family="Inter,Sora,sans-serif" font-size="8.5" font-weight="800" fill="#fff" textLength="${tl.toFixed(0)}" lengthAdjust="spacingAndGlyphs">${escapeHtml(nm)}</text></g>`;
+                o += g + '</g>';
+            });
+            o += `<g filter="url(#sxGlow)">${lit}</g>`;
+            o += `<rect y="${G}" width="900" height="38" fill="#060a18"/><rect y="${G}" width="900" height="4" fill="#1c2550"/><line x1="0" y1="${G + 20}" x2="900" y2="${G + 20}" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="16 14"/>`;
+            for (let i = 0; i < 6; i++) { const lx = 60 + i * 165; o += `<rect x="${lx}" y="${G - 34}" width="2" height="34" fill="#232d5c"/><rect x="${lx}" y="${G - 34}" width="9" height="2" fill="#232d5c"/><circle cx="${lx + 9}" cy="${G - 31}" r="2.6" fill="#ffe9a8"/>${dark ? `<circle cx="${lx + 9}" cy="${G - 28}" r="26" fill="url(#sxLamp)"/>` : ''}`; }
+            const car = (y, dur, dl, rev, col) => `<g class="sx-car${rev ? ' r' : ''}" style="animation-duration:${dur}s;animation-delay:${dl}s"><g transform="translate(0,${y})${rev ? ' scale(-1,1)' : ''}"><rect x="0" y="-9" width="34" height="9" rx="3" fill="${col}"/><rect x="7" y="-15" width="18" height="7" rx="3" fill="${col}"/><rect x="9" y="-14" width="14" height="5" rx="1" fill="#a8d4ff" opacity=".65"/><circle cx="8" cy="0" r="3.3" fill="#04060d"/><circle cx="27" cy="0" r="3.3" fill="#04060d"/><circle cx="34" cy="-5" r="2.2" fill="#fff4c2"${dark ? ' filter="url(#sxGlow)"' : ''}/><circle cx="0" cy="-5" r="1.6" fill="#ff4d4d"/></g></g>`;
+            o += car(G + 16, 16, -3, 0, '#e8553d') + car(G + 32, 24, -10, 1, '#3d8be8') + car(G + 16, 30, -20, 0, '#d9d9e8');
+            return `<svg class="sx-scene" viewBox="0 0 900 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${o}</svg>`;
+        }
         function saasRevenueHtml() {
             const P = saasProds(), S = saasSubs(), rows = P.map(p => { const l = S.filter(s => s.product === p.name); return { n: p.name, mrr: l.reduce((a, s) => a + saasSubMrr(s), 0), tot: l.reduce((a, s) => a + saasCollected(s), 0), c: l.filter(saasLive).length }; });
             const mx = Math.max(1, ...rows.map(r => r.mrr)), nx = S.filter(s => saasSt(s).d != null && saasLive(s)).sort((a, b) => saasSt(a).d - saasSt(b).d).slice(0, 6);
@@ -5245,13 +5423,18 @@
             const su = mntEl('saasSetup'); if (su) su.innerHTML = saasErr ? MNT_SETUP_HTML(saasErr).replace('maintenance-folders-setup.sql', 'saas-setup.sql') : '';
             const P = saasProds(), S = saasSubs(), live = S.filter(saasLive), due = S.filter(s => saasSt(s).key === 'due'), q = mntNorm(SAAS.q), mrr = saasMrr();
             setText('saasSub', P.length + ' product(s) · ' + live.length + ' active customer(s)' + (due.length ? ' · ' + due.length + ' renewal(s) due' : ''));
-            mntEl('saasHero').innerHTML = `<small>Monthly recurring revenue</small><div class="v">${fmtMoney(Math.round(mrr))}</div><div class="mnt-sub">${fmtMoney(Math.round(mrr * 12))} per year · ${live.length} active customer(s)</div><div class="pa-btns"><button class="go" data-sxact="newprod"><i class="fa-solid fa-plus"></i> New product</button><button data-sxact="newcust"><i class="fa-solid fa-user-plus"></i> Add customer</button></div>`;
+                        const sig = [P.map(p => p.id + p.name).join(), S.map(x => x.product + x.status + x.amount).join(), Math.round(mrr), due.length, Math.floor((new Date().getHours() * 60 + new Date().getMinutes()) / 15)].join('|');
+            if (SAAS.heroSig !== sig) {
+                SAAS.heroSig = sig;
+                mntEl('saasHero').innerHTML = saasScene(P, S) + `<div class="sx-mrr-t"><small>Monthly recurring revenue</small><div class="v">${fmtMoney(Math.round(mrr))}</div><div class="sx-yr">${fmtMoney(Math.round(mrr * 12))} per year</div><div class="sx-pills"><span><i class="fa-solid fa-users"></i>${live.length} customer${live.length === 1 ? '' : 's'}</span><span class="${due.length ? 'warn' : ''}"><i class="fa-solid fa-bell"></i>${due.length} due</span></div><div class="pa-btns"><button class="go" data-sxact="newprod"><i class="fa-solid fa-plus"></i> Product</button><button data-sxact="newcust"><i class="fa-solid fa-user-plus"></i> Customer</button><button data-sxact="newidea"><i class="fa-solid fa-wand-magic-sparkles"></i> Idea</button></div></div>`;
+            }
             mntEl('saasKpis').innerHTML = [['Products', P.length], ['Customers', live.length], ['Renewals due', due.length], ['Collected', fmtMoney(S.reduce((a, s) => a + saasCollected(s), 0))]].map(k => `<div class="sx-kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
             const bd = mntEl('navBadgeSaas'); if (bd) { bd.textContent = due.length; bd.style.display = due.length ? '' : 'none'; }
             const tab = (k, l, n) => `<button class="mnt-chip ${SAAS.tab === k ? 'on' : ''}" data-saastab="${k}">${l}${n === '' ? '' : '<b>' + n + '</b>'}</button>`;
-            mntEl('saasTabs').innerHTML = tab('products', 'Products', P.length) + tab('customers', 'Customers', S.length) + tab('due', 'Renewals due', due.length) + tab('revenue', 'Revenue', '');
+            mntEl('saasTabs').innerHTML = tab('products', 'Products', P.length) + tab('customers', 'Customers', S.length) + tab('due', 'Renewals due', due.length) + tab('ideas', 'Ideas', saasIdeas().length) + tab('revenue', 'Revenue', '');
             let html;
             if (SAAS.tab === 'revenue') html = saasRevenueHtml();
+            else if (SAAS.tab === 'ideas') html = saasIdeasHtml(q);
             else if (SAAS.tab === 'products') { const l = P.filter(p => !q || mntNorm([p.name, p.category, p.tagline, p.features].join(' ')).includes(q)); html = l.length ? l.map(saasProdCard).join('') : '<div class="mnt-empty">No products yet.<br>Tap <b>New product</b> to add your first one: name, starting price, pay-again cycle, install fee.</div>'; }
             else { const l = S.filter(s => (SAAS.tab !== 'due' || saasSt(s).key === 'due') && (!q || mntNorm([s.customer, s.product, s.note].join(' ')).includes(q))).sort((a, b) => (saasSt(a).d ?? 9999) - (saasSt(b).d ?? 9999)); html = l.length ? l.map(saasSubCard).join('') : '<div class="mnt-empty">Nothing here yet.</div>'; }
             grid.innerHTML = html;
@@ -5271,7 +5454,7 @@
             document.querySelectorAll('.sx-tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.sx-tabs button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('saas').classList.toggle('sx-show-chat', b.dataset.t === 'chat'); });
         }
         function saasAct(a) {
-            if (a === 'newprod') openAddModal('saas_products'); else if (a === 'newcust') openAddModal('saas_subs');
+            if (a === 'newprod') openAddModal('saas_products'); else if (a === 'newcust') openAddModal('saas_subs'); else if (a === 'newidea') openAddModal('saas_ideas');
             else if (a === 'pcopy') folCopy(SAAS.pitch, 'Copied'); else if (a === 'pwa') window.open('https://wa.me/?text=' + encodeURIComponent(SAAS.pitch), '_blank');
             else if (a === 'tabdue') { SAAS.tab = 'due'; renderSaas(); document.getElementById('saas').classList.remove('sx-show-chat'); }
         }
@@ -5313,6 +5496,7 @@
             const feats = p ? String(p.features || '').split('\n').map(x => x.trim()).filter(Boolean) : [];
             if (has(/^(hi|hello|hey|vanakkam|hii)\b/)) return saasGreet();
             if (has(/what can you do|help|enna panna|commands/)) return 'I can help with:<ul><li>Prices, features, install and update fees</li><li>Quotes: <i>"quote gym 12 months"</i></li><li>WhatsApp pitch for any product</li><li>Customers, renewals due, MRR, best seller</li></ul>' + saasFu('Snapshot', 'Renewals due', 'Compare prices');
+            if (has(/\bidea/)) { const I = saasIdeas(); if (has(/add|new|note|save/)) return 'Opening the idea form.<div class="pa-btns"><button class="go" data-sxact="newidea">New idea</button></div>'; const rk = { hot: 0, high: 1, medium: 2, low: 3 }, l = I.filter(i => i.stage !== 'Dropped' && i.stage !== 'Launched').sort((a, b) => (rk[String(a.priority).toLowerCase()] ?? 2) - (rk[String(b.priority).toLowerCase()] ?? 2)).slice(0, 6); return l.length ? B(l.length + ' open idea(s)') + ':<br>' + l.map(i => `• ${B(i.title)} (${escapeHtml(i.priority || 'Medium')}, ${escapeHtml(i.stage || 'Idea')})${i.est_price ? ', ' + fmtMoney(i.est_price) : ''}`).join('<br>') + '<div class="pa-btns"><button class="go" data-sxact="newidea">New idea</button></div>' : 'No open ideas yet. Note your next SaaS idea.<div class="pa-btns"><button class="go" data-sxact="newidea">New idea</button></div>'; }
             if (!P.length && !has(/add|new/)) return 'No products yet. Let us add one first.<div class="pa-btns"><button class="go" data-sxact="newprod">New product</button></div>';
             if (has(/add|new|create/) && has(/customer|client/)) return 'Opening the customer form.<div class="pa-btns"><button class="go" data-sxact="newcust">Add customer</button></div>';
             if (has(/add|new|create/) && has(/product/)) return 'Opening the product form.<div class="pa-btns"><button class="go" data-sxact="newprod">New product</button></div>';
@@ -5374,7 +5558,7 @@
             const b = t.closest('[data-saas]'); if (!b) return; const a = b.dataset.saas, id = b.dataset.id;
             const p = saasProds().find(y => String(y.id) === String(id)), s = saasSubs().find(y => String(y.id) === String(id));
             const ask = q => { document.getElementById('saas').classList.add('sx-show-chat'); saasSend(q); };
-            if (a === 'ask' && p) ask('pitch for ' + p.name); else if (a === 'quote' && p) ask('quote ' + p.name + ' 12 months');
+            if (a.startsWith('id')) saasIdeaAct(a, id); else if (a === 'ask' && p) ask('pitch for ' + p.name); else if (a === 'quote' && p) ask('quote ' + p.name + ' 12 months');
             else if (a === 'demo' && p) window.open(folUrl(p.demo_url), '_blank');
             else if (a === 'editp') openEditModal('saas_products', id); else if (a === 'delp') deleteRecord('saas_products', id);
             else if (a === 'edits') openEditModal('saas_subs', id); else if (a === 'dels') deleteRecord('saas_subs', id);
@@ -5523,7 +5707,7 @@
             if (e.target.closest('#fzEnableNotif')) fzEnablePush();
         });
         function labelFor(modKey) {
-            return { employees: 'Employee', attendance: 'Attendance Record', payroll: 'Payslip', inventory: 'Asset', invoices: 'Invoice', clients: 'Client', tickets: 'Ticket', leads: 'Lead', notes: 'Note', cash_bank: 'Cash/Bank Entry', expenses: 'Expense', recurring_bills: 'Recurring Bill', meetings: 'Meeting', maintenance_plans: 'Maintenance Plan', maintenance_payments: 'Payment', project_folders: 'Project Folder', domains: 'Domain', saas_products: 'SaaS Product', saas_subs: 'Customer' }[modKey] || modKey;
+            return { employees: 'Employee', attendance: 'Attendance Record', payroll: 'Payslip', inventory: 'Asset', invoices: 'Invoice', clients: 'Client', tickets: 'Ticket', leads: 'Lead', notes: 'Note', cash_bank: 'Cash/Bank Entry', expenses: 'Expense', recurring_bills: 'Recurring Bill', meetings: 'Meeting', maintenance_plans: 'Maintenance Plan', maintenance_payments: 'Payment', project_folders: 'Project Folder', domains: 'Domain', saas_products: 'SaaS Product', saas_ideas: 'Idea', saas_subs: 'Customer' }[modKey] || modKey;
         }
 
         function closeModal() {
