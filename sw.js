@@ -1,6 +1,6 @@
 // Feczo service worker: installable app shell + push notifications
-const CACHE = 'feczo-shell-v7';
-const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/badge-96.png'];
+const CACHE = 'feczo-shell-v8';
+const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/badge-96.png', './icons/android-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
@@ -36,7 +36,7 @@ self.addEventListener('fetch', e => {
 });
 
 // Push notifications: payload is JSON { title, body, url, tag }
-// Makes every alert eye-catching: clean time (no seconds), brand badge, banner, vibration, action buttons.
+// Makes every alert eye-catching: clean time (no seconds), brand badge, vibration, action buttons.
 function fzStyle(d) {
   const t = String(d.title || 'Feczo').toLowerCase();
   const urgent = /meeting|bill|maintenance|due|payment/.test(t);
@@ -53,7 +53,6 @@ self.addEventListener('push', e => {
     body: s.body,
     icon: 'icons/icon-192.png',
     badge: 'icons/badge-96.png',       // small status-bar / left icon (white F silhouette)
-    image: 'icons/notif-banner.png',   // big banner when expanded
     vibrate: s.urgent ? [200, 100, 200, 100, 400] : [150, 80, 150],
     requireInteraction: s.urgent,      // stays until tapped for meetings and bills
     renotify: !!d.tag,
