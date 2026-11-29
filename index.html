@@ -2308,7 +2308,7 @@
                 <section id="reminders" class="view-section">
                     <div class="page-header"><div><h2>Reminders</h2><p>Bills, recharges and meetings that need you, all in one place.</p></div>
                         <div style="display:flex;gap:.6rem;flex-wrap:wrap;"><button class="btn-primary" id="fzEnableNotif"><i class="fa-solid fa-bell"></i> Enable phone alerts</button>
-                        <button class="btn-primary" id="fzTestPush"><i class="fa-solid fa-paper-plane"></i> Send test alert</button>
+                        
                         <button class="btn-primary" onclick="openAddModal('meetings')"><i class="fa-solid fa-plus"></i> Schedule Meeting</button></div></div>
                     <div class="glass-card" style="margin-bottom:1.2rem"><div class="section-title">Needs attention</div><div class="fz-alertfeed"></div></div>
                     <div class="glass-card"><div class="section-title">Meetings</div>
@@ -4455,7 +4455,12 @@
         const fzNotified = new Set();
         function fzNotify(key, title, body) {
             if (fzNotified.has(key)) return; fzNotified.add(key);
-            if ('Notification' in window && Notification.permission === 'granted') { try { new Notification(title, { body }); } catch (e) {} }
+            if ('Notification' in window && Notification.permission === 'granted') {
+                const urgent = /meeting|bill|maintenance/i.test(title);
+                const opts = { body: String(body).replace(/\b(\d{1,2}:\d{2}):\d{2}\b/g, '$1'), icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', image: 'icons/notif-banner.png', vibrate: urgent ? [200, 100, 200, 100, 400] : [150, 80, 150], requireInteraction: urgent, tag: key };
+                const t2 = title;
+                navigator.serviceWorker && navigator.serviceWorker.getRegistration('sw.js').then(r => { if (r) r.showNotification(t2, opts); else new Notification(t2, opts); }).catch(() => { try { new Notification(t2, opts); } catch (e) {} });
+            }
         }
         function fzCheckReminders() {
             const now = new Date();
@@ -4971,7 +4976,6 @@
         document.addEventListener('click', e => {
             if (!e.target.closest) return;
             if (e.target.closest('#fzEnableNotif')) fzEnablePush();
-            if (e.target.closest('#fzTestPush')) fzTestPush();
         });
         function labelFor(modKey) {
             return { employees: 'Employee', attendance: 'Attendance Record', payroll: 'Payslip', inventory: 'Asset', invoices: 'Invoice', clients: 'Client', tickets: 'Ticket', leads: 'Lead', notes: 'Note', cash_bank: 'Cash/Bank Entry', expenses: 'Expense', recurring_bills: 'Recurring Bill', meetings: 'Meeting', maintenance_plans: 'Maintenance Plan', maintenance_payments: 'Payment', project_folders: 'Project Folder' }[modKey] || modKey;

@@ -1,6 +1,6 @@
 // Feczo service worker: installable app shell + push notifications
-const CACHE = 'feczo-shell-v6';
-const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'feczo-shell-v7';
+const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}));
@@ -35,14 +35,30 @@ self.addEventListener('fetch', e => {
   );
 });
 
-// Push notifications: payload is JSON { title, body, url }
+// Push notifications: payload is JSON { title, body, url, tag }
+// Makes every alert eye-catching: clean time (no seconds), brand badge, banner, vibration, action buttons.
+function fzStyle(d) {
+  const t = String(d.title || 'Feczo').toLowerCase();
+  const urgent = /meeting|bill|maintenance|due|payment/.test(t);
+  // 11:35:00 -> 11:35
+  const body = String(d.body || '').replace(/\b(\d{1,2}:\d{2}):\d{2}\b/g, '$1');
+  return { title: String(d.title || 'Feczo'), body, urgent };
+}
+
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Feczo', {
-    body: d.body || '',
+  const s = fzStyle(d);
+  e.waitUntil(self.registration.showNotification(s.title, {
+    body: s.body,
     icon: 'icons/icon-192.png',
-    badge: 'icons/favicon-96.png',
+    badge: 'icons/badge-96.png',       // small status-bar / left icon (white F silhouette)
+    image: 'icons/notif-banner.png',   // big banner when expanded
+    vibrate: s.urgent ? [200, 100, 200, 100, 400] : [150, 80, 150],
+    requireInteraction: s.urgent,      // stays until tapped for meetings and bills
+    renotify: !!d.tag,
+    timestamp: Date.now(),
+    actions: [{ action: 'open', title: 'Open Feczo' }, { action: 'dismiss', title: 'Dismiss' }],
     data: { url: d.url || '/' },
     tag: d.tag || undefined
   }));
@@ -50,6 +66,7 @@ self.addEventListener('push', e => {
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  if (e.action === 'dismiss') return;
   let url = (e.notification.data && e.notification.data.url) || '/';
   if (url === '/' || url === './') url = self.registration.scope;
   e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
