@@ -1614,6 +1614,35 @@
 .dom-bar{height:6px;border-radius:99px;background:rgba(var(--tr),.16);overflow:hidden;margin:.7rem 0 .15rem}.dom-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(var(--tr),.5),var(--t))}
 .dom-barl{display:flex;justify-content:space-between;font-size:.66rem;color:var(--text-muted)}
 @media (max-width:560px){.dom-hero{padding:1.1rem}.dom-hero h3{font-size:1.5rem}.dom-count div{min-width:54px}.dom-count b{font-size:1.3rem}}
+.saas-chat{margin-top:1.4rem;padding:1.2rem 1.3rem}
+.saas-chat-h{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}.saas-chat-h>i{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1E6BFF,#22D3EE);color:#fff;font-size:1.1rem}
+.saas-msgs{display:flex;flex-direction:column;gap:.55rem;max-height:340px;overflow-y:auto;margin:.8rem 0}
+.saas-msg{max-width:88%;padding:.65rem .9rem;border-radius:16px;font-size:.86rem;line-height:1.5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.saas-msg.me{align-self:flex-end;background:linear-gradient(135deg,#1E6BFF,#22D3EE);color:#fff;border:0}
+.saas-msg button{margin-top:.5rem;margin-right:.35rem;padding:.35rem .7rem;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font-size:.75rem}
+.saas-in{display:flex;gap:.5rem}.saas-in input{flex:1;padding:.75rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);color:inherit}
+.saas-price{display:inline-block;margin:.5rem 0;padding:.45rem .8rem;border-radius:12px;font-weight:700;font-size:.85rem;background:linear-gradient(135deg,rgba(30,107,255,.25),rgba(34,211,238,.18));border:1px solid rgba(34,211,238,.35)}
+.saas-feat{list-style:none;margin:.5rem 0;padding:0;font-size:.82rem}.saas-feat li{padding:.15rem 0}.saas-feat li::before{content:"✓";color:#05CD99;margin-right:.5rem;font-weight:800}
+.sx-head{display:flex;gap:.9rem;align-items:center;margin-bottom:1rem}.sx-head h2{margin:0}.sx-head p{margin:.15rem 0 0;color:var(--text-muted);font-size:.9rem}
+.sx-av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.15rem;background:linear-gradient(135deg,#1E6BFF,#a78bfa,#ff7ad9);box-shadow:0 0 0 4px rgba(76,141,255,.18)}
+.sx-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:1rem;align-items:start}.sx-main,.sx-chat-col{min-width:0}
+.sx-chat-col{position:sticky;top:0}.sx-chat-card.glass-card{height:calc(100vh - 150px);min-height:460px;max-width:100%;min-width:0}
+.sx-tabs{display:none;gap:.5rem;margin-bottom:.8rem}.sx-tabs button{flex:1;padding:.6rem;border-radius:12px;border:1px solid var(--border);background:transparent;color:inherit;font-weight:600;cursor:pointer}.sx-tabs button.on{background:linear-gradient(135deg,#1E6BFF,#19D3FF);border:0;color:#fff}
+.sx-mrr{position:relative;overflow:hidden;padding:1.3rem 1.4rem;margin-bottom:1rem;border:1px solid rgba(76,141,255,.35);background:linear-gradient(135deg,rgba(30,107,255,.22),rgba(25,211,255,.08) 60%,rgba(167,139,250,.14))}
+.sx-mrr::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(25,211,255,.35),transparent 70%)}
+.sx-mrr small{color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;font-weight:700}
+.sx-mrr .v{font-size:2.2rem;font-weight:800;font-family:'Sora',sans-serif;background:linear-gradient(90deg,#8fefff,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;margin-bottom:1rem}
+.sx-kpi{padding:.8rem .9rem;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.04)}.sx-kpi small{display:block;color:var(--text-muted);font-size:.7rem;font-weight:600}.sx-kpi b{font-size:1.3rem;font-family:'Sora',sans-serif}
+.sx-rev{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}.sx-rev .glass-card{padding:1.1rem}
+.sx-row{margin:.7rem 0}.sx-row div{display:flex;justify-content:space-between;font-size:.85rem}.sx-row i{display:block;height:8px;border-radius:9px;margin-top:.3rem;background:linear-gradient(90deg,#1E6BFF,#19D3FF)}
+.sx-fu{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.sx-fu .ai-chip{font-size:.74rem}
+.sx-line{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;border-bottom:1px dashed var(--border);font-size:.85rem}
+#saasChatBody .ai-msg{min-width:0;max-width:94%}#saasChatBody .ai-msg.user{max-width:86%}
+#saasChatBody .ai-msg-bubble{display:block !important;width:auto !important;min-width:0 !important;max-width:100% !important;white-space:normal;overflow-wrap:anywhere;word-break:break-word;overflow:hidden}
+#saasChatBody .ai-msg-bubble .mini-stat{display:inline-flex !important;white-space:normal;min-width:0;margin:2px 3px 2px 0}
+.sx-chat-card .ai-chat-head>div{min-width:0}.sx-chat-card .ai-online{flex-wrap:wrap;white-space:normal;text-align:center;line-height:1.35}
+@media (max-width:1000px){.sx-grid{grid-template-columns:minmax(0,1fr)}.sx-tabs{display:flex}.sx-chat-col{display:none;position:static}#saas.sx-show-chat .sx-chat-col{display:block}#saas.sx-show-chat .sx-main{display:none}.sx-chat-card.glass-card{height:calc(var(--vvh,100dvh) - 230px)}}
         @media (max-width:560px){.mnt-grid{grid-template-columns:1fr}.mnt-box .row2{grid-template-columns:1fr}}
 </style>
 <style id="fz-curtain-css">
@@ -1833,6 +1862,10 @@
                 <div class="nav-item" data-target="domains">
                     <span class="nav-icon"><i class="fa-solid fa-globe"></i></span><span>Domains</span>
                     <span class="nav-badge" id="navBadgeDom" style="display:none">0</span>
+                </div>
+                <div class="nav-item" data-target="saas">
+                    <span class="nav-icon"><i class="fa-solid fa-cloud"></i></span><span>SaaS Products</span>
+                    <span class="nav-badge" id="navBadgeSaas" style="display:none">0</span>
                 </div>
                 <div class="nav-item" data-target="helpdesk">
                     <span class="nav-icon"><i class="fa-solid fa-headset"></i></span><span>Helpdesk</span>
@@ -2421,6 +2454,29 @@
                     <div class="mnt-bar"><input id="domSearch" class="mnt-search" placeholder="Search domain, client, platform, project..." oninput="DOM.q=this.value;renderDomains()"></div>
                     <div class="mnt-chips" id="domChips"></div>
                     <div class="mnt-grid" id="domGrid"></div>
+                </section>
+
+                <section id="saas" class="view-section">
+                    <div class="sx-head"><div class="sx-av"><i class="fa-solid fa-cloud"></i></div><div><h2>SaaS Products</h2><p id="saasSub">Products built by Feczo, sold again and again.</p></div></div>
+                    <div class="sx-tabs"><button class="on" data-t="main"><i class="fa-solid fa-cubes"></i> Products</button><button data-t="chat"><i class="fa-solid fa-comments"></i> Ask assistant</button></div>
+                    <div id="saasSetup"></div>
+                    <div class="sx-grid">
+                        <div class="sx-main">
+                            <div class="sx-mrr glass-card" id="saasHero"></div>
+                            <div class="sx-kpis" id="saasKpis"></div>
+                            <div class="mnt-chips" id="saasTabs"></div>
+                            <div class="mnt-bar"><input id="saasSearch" class="mnt-search" placeholder="Search product, customer, category..." oninput="SAAS.q=this.value;renderSaas()"></div>
+                            <div class="mnt-grid" id="saasGrid"></div>
+                        </div>
+                        <div class="sx-chat-col">
+                            <div class="glass-card ai-chat-card sx-chat-card">
+                                <div class="ai-chat-head"><div><h4>SaaS Assistant</h4><span class="ai-online"><span class="ai-status-dot"></span> Online · knows your products, prices &amp; customers</span></div></div>
+                                <div class="ai-chat-body" id="saasChatBody"></div>
+                                <div class="ai-suggest-chips" id="saasChips"></div>
+                                <div class="ai-chat-input-row"><input type="text" id="saasInput" placeholder='Try: "quote for gym 12 months"' autocomplete="off"><button class="btn-primary" id="saasSend"><i class="fa-solid fa-paper-plane"></i></button></div>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
                 <section id="helpdesk" class="view-section">
@@ -3105,6 +3161,7 @@
         const REMIND_MIN = { '15 minutes': 15, '30 minutes': 30, '1 hour': 60, '1 day': 1440 };
         const DOM_REG = { 'GoDaddy': 'https://dcc.godaddy.com/domains', 'Namecheap': 'https://ap.www.namecheap.com/domains/list/', 'Hostinger': 'https://hpanel.hostinger.com/domains', 'BigRock': 'https://www.bigrock.in/', 'Cloudflare': 'https://dash.cloudflare.com/', 'Squarespace (Google Domains)': 'https://domains.squarespace.com/', 'Porkbun': 'https://porkbun.com/account/domainsSpeedy', 'Vercel': 'https://vercel.com/dashboard/domains', 'Netlify': 'https://app.netlify.com/', 'Other': '' };
         let domErr = '';
+        const SAAS_ICON = { Gym: 'fa-dumbbell', Salon: 'fa-scissors', School: 'fa-graduation-cap', Clinic: 'fa-stethoscope', Restaurant: 'fa-utensils', Retail: 'fa-store', Other: 'fa-cube' };
         const MODULES = {
             employees: {
                 table: 'employees', tbody: 'employee-table-body', colCount: 6,
@@ -3471,6 +3528,55 @@
                 },
                 sync() { domErr = ''; renderDomains(); },
                 onError(err) { domSetupError(err); }
+            },
+            saas_products: {
+                table: 'saas_products', tbody: 'saas-table-body', colCount: 1, customRender: true,
+                fields: [
+                    { key: 'name', label: 'Product name', type: 'text', required: true, placeholder: 'e.g. Feczo Gym' },
+                    { key: 'category', label: 'Category', type: 'select', options: Object.keys(SAAS_ICON), default: () => 'Gym' },
+                    { key: 'tagline', label: 'One-line pitch', type: 'text', placeholder: 'Members, fees and attendance in one app' },
+                    { key: 'features', label: 'Features (one per line)', type: 'textarea', placeholder: 'Member management\nFee reminders\nAttendance' },
+                    { key: 'model', label: 'Selling model', type: 'select', options: ['Subscription', 'One-time + paid updates'], default: () => 'Subscription' },
+                    { key: 'start_price', label: 'Starting price (first payment, ₹)', type: 'number' },
+                    { key: 'cycle_months', label: 'Pay again every (months)', type: 'number', default: () => 3 },
+                    { key: 'cycle_price', label: 'Renewal price per cycle (₹, blank = same as start)', type: 'number' },
+                    { key: 'install_fee', label: 'Install / setup fee (₹)', type: 'number' },
+                    { key: 'update_fee', label: 'Price per paid update (₹)', type: 'number' },
+                    { key: 'version', label: 'Current version', type: 'text', default: () => '1.0' },
+                    { key: 'demo_url', label: 'Demo link', type: 'text' },
+                    { key: 'status', label: 'Status', type: 'select', options: ['Live', 'Building', 'Paused'], default: () => 'Live' },
+                    { key: 'note', label: 'Note', type: 'textarea' }
+                ],
+                prepare(p) { ['start_price', 'cycle_price', 'install_fee', 'update_fee'].forEach(k => { if (p[k] === '') p[k] = null; }); if (!p.cycle_months) p.cycle_months = 3; },
+                sync() { saasErr = ''; renderSaas(); },
+                onError(err) { saasErr = (err && err.message) || String(err); renderSaas(); }
+            },
+            saas_subs: {
+                table: 'saas_subs', tbody: 'saas-subs-body', colCount: 1, customRender: true,
+                fields: [
+                    { key: 'product', label: 'Product', type: 'select', get options() { return saasNames(); } },
+                    { key: 'customer', label: 'Customer / business', type: 'text', required: true, placeholder: 'e.g. Iron Zone Gym' },
+                    { key: 'whatsapp', label: 'WhatsApp number', type: 'text' },
+                    { key: 'model', label: 'Billing', type: 'select', options: ['Subscription', 'One-time + paid updates'], default: () => 'Subscription' },
+                    { key: 'start_date', label: 'Start date', type: 'date', default: () => todayISO() },
+                    { key: 'amount', label: 'Amount per cycle (₹, blank = product price)', type: 'number' },
+                    { key: 'cycle_months', label: 'Pay every (months, blank = product)', type: 'number' },
+                    { key: 'install_paid', label: 'Install fee collected (₹)', type: 'number' },
+                    { key: 'next_due', label: 'Next payment due (blank = auto)', type: 'date' },
+                    { key: 'remind_days', label: 'Remind before (days)', type: 'number', default: () => 7 },
+                    { key: 'version', label: 'Version installed', type: 'text' },
+                    { key: 'status', label: 'Status', type: 'select', options: ['Active', 'Trial', 'Paused', 'Cancelled'], default: () => 'Active' },
+                    { key: 'note', label: 'Note', type: 'textarea' }
+                ],
+                prepare(p) {
+                    ['start_date', 'next_due', 'amount', 'cycle_months', 'install_paid'].forEach(k => { if (p[k] === '') p[k] = null; });
+                    const pr = saasProd(p.product);
+                    if (pr) { if (p.amount == null) p.amount = pr.cycle_price || pr.start_price || null; if (p.cycle_months == null) p.cycle_months = pr.cycle_months || 3; if (p.install_paid == null && pr.install_fee) p.install_paid = pr.install_fee; }
+                    if (p.model === 'Subscription' && !p.next_due) p.next_due = addMonths(p.start_date || todayISO(), p.cycle_months || 3);
+                    if (p.model !== 'Subscription') p.next_due = null;
+                },
+                sync() { renderSaas(); },
+                onError(err) { saasErr = (err && err.message) || String(err); renderSaas(); }
             },
             tickets: {
                 table: 'tickets', tbody: 'helpdesk-table-body', colCount: 6,
@@ -4514,6 +4620,7 @@
             });
             mntAlerts(out);
             domAlerts(out);
+            saasAlerts(out);
             return out.sort((a, b) => a.d - b.d);
         }
         function refreshAlerts() {
@@ -4551,7 +4658,7 @@
         function fzNotify(key, title, body) {
             if (fzNotified.has(key)) return; fzNotified.add(key);
             if ('Notification' in window && Notification.permission === 'granted') {
-                const urgent = /meeting|bill|maintenance|domain/i.test(title);
+                const urgent = /meeting|bill|maintenance|domain|subscription/i.test(title);
                 const opts = { body: String(body).replace(/\b(\d{1,2}:\d{2}):\d{2}\b/g, '$1'), icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', vibrate: urgent ? [200, 100, 200, 100, 400] : [150, 80, 150], requireInteraction: urgent, tag: key };
                 const t2 = title;
                 navigator.serviceWorker && navigator.serviceWorker.getRegistration('sw.js').then(r => { if (r) r.showNotification(t2, opts); else new Notification(t2, opts); }).catch(() => { try { new Notification(t2, opts); } catch (e) {} });
@@ -4561,6 +4668,7 @@
             const now = new Date();
             mntNotifyCheck();
             domNotifyCheck();
+            saasNotifyCheck();
             (moduleCache.meetings || []).filter(m => m.status === 'Scheduled' && m.meeting_date === todayISO() && m.meeting_time).forEach(m => {
                 const t = parseISO(m.meeting_date); const [h, mi] = String(m.meeting_time).split(':').map(Number); t.setHours(h, mi || 0, 0, 0);
                 const mins = (t - now) / 60000, lead = REMIND_MIN[m.remind_before] || 30;
@@ -5069,6 +5177,211 @@
             }
         });
 
+        /* ====================================================================
+           SAAS PRODUCTS (tables: saas_products, saas_subs; run saas-setup.sql once)
+           ==================================================================== */
+        const SAAS = { tab: 'products', q: '', pitch: '', last: null, busy: false, bound: false, greeted: false };
+        let saasErr = '';
+        const saasProds = () => moduleCache.saas_products || [];
+        const saasSubs = () => moduleCache.saas_subs || [];
+        const saasNames = () => { const n = saasProds().map(p => p.name); return n.length ? n : ['(add a product first)']; };
+        const saasProd = n => saasProds().find(p => p.name === n);
+        const saasLive = s => s.status === 'Active' || s.status === 'Trial';
+        const saasIsSub = x => x.model !== 'One-time + paid updates';
+        const saasSubMrr = s => saasLive(s) && saasIsSub(s) && s.status === 'Active' ? (Number(s.amount) || 0) / (s.cycle_months || 1) : 0;
+        const saasMrr = () => saasSubs().reduce((a, s) => a + saasSubMrr(s), 0);
+        const saasCollected = s => (Number(s.install_paid) || 0) + (Number(s.total_paid) || 0) + (Number(s.updates_total) || 0);
+        function saasPriceLine(p) {
+            const m = p.cycle_months || 3, cp = p.cycle_price || p.start_price || 0;
+            if (!saasIsSub(p)) return fmtMoney(p.install_fee || p.start_price || 0) + ' install' + (p.update_fee ? ' + ' + fmtMoney(p.update_fee) + ' per update' : '');
+            return fmtMoney(p.start_price || 0) + ' to start, then ' + fmtMoney(cp) + ' every ' + m + ' month' + (m > 1 ? 's' : '') + (p.install_fee ? ' + ' + fmtMoney(p.install_fee) + ' setup' : '');
+        }
+        function saasQuote(p, months, updates) {
+            const m = p.cycle_months || 3, cp = p.cycle_price || p.start_price || 0, st = p.start_price || 0, ins = p.install_fee || 0;
+            if (!saasIsSub(p)) { const i = p.install_fee || p.start_price || 0, u = (updates || 0) * (p.update_fee || 0), l = [['Install', i]]; if (updates) l.push([updates + ' update(s) x ' + fmtMoney(p.update_fee || 0), u]); return { total: i + u, lines: l }; }
+            const n = Math.max(1, Math.ceil(months / m)), l = [['First payment', st]]; if (n > 1) l.push([(n - 1) + ' renewal(s) x ' + fmtMoney(cp), (n - 1) * cp]); if (ins) l.push(['Setup fee', ins]);
+            return { total: st + (n - 1) * cp + ins, lines: l };
+        }
+        function saasSt(s) {
+            if (!saasLive(s)) return { key: 'off', tone: 'grey', label: s.status, d: null };
+            if (!saasIsSub(s) || !s.next_due) return { key: 'one', tone: 'blue', label: 'One-time', d: null };
+            const d = daysFrom(mntD(s.next_due)), rd = s.remind_days ?? 7;
+            if (d < 0) return { key: 'due', tone: 'red', label: 'Overdue ' + (-d) + 'd', d };
+            if (d <= rd) return { key: 'due', tone: d <= 2 ? 'red' : 'amber', label: d === 0 ? 'Due today' : 'Due in ' + d + 'd', d };
+            return { key: 'ok', tone: 'green', label: 'Paid up · ' + d + 'd left', d };
+        }
+        function saasRing(s, st) {
+            const C = 163.4, tot = (s.cycle_months || 3) * 30, p = st.d == null ? 1 : Math.max(0, Math.min(1, st.d / tot));
+            return `<div class="dom-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="${C}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}"/></svg><b>${st.d == null ? '∞' : st.d < 0 ? '!' : st.d}<small>${st.d == null ? 'one-time' : st.d < 0 ? 'overdue' : 'days'}</small></b></div>`;
+        }
+        function saasProdCard(p) {
+            const act = saasSubs().filter(s => s.product === p.name && saasLive(s)), mrr = act.reduce((a, s) => a + saasSubMrr(s), 0), y1 = saasQuote(p, 12, 0).total;
+            const feats = String(p.features || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 6);
+            return `<div class="glass-card mnt-card ${p.status === 'Live' ? 'green' : 'amber'}"><div class="mnt-top"><div><h4 class="dom-name"><i class="fa-solid ${SAAS_ICON[p.category] || 'fa-cube'}" style="color:var(--t);margin-right:.4rem"></i>${escapeHtml(p.name)}</h4><div class="mnt-sub">${escapeHtml(p.tagline || p.category || '')}</div></div><span class="mnt-pill">${escapeHtml(p.status || 'Live')} · v${escapeHtml(p.version || '1.0')}</span></div>
+                <div class="saas-price">${saasPriceLine(p)}</div>
+                ${feats.length ? `<ul class="saas-feat">${feats.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>` : ''}
+                <div class="mnt-meta"><div><span>Customers</span><b>${act.length}</b></div><div><span>MRR</span><b>${fmtMoney(Math.round(mrr))}</b></div><div><span>Year-1 cost</span><b>${fmtMoney(y1)}</b></div><div><span>Paid update</span><b>${p.update_fee ? fmtMoney(p.update_fee) : '—'}</b></div></div>
+                <div class="mnt-btns"><button class="main" data-sxact="newcust"><i class="fa-solid fa-user-plus"></i> Customer</button><button data-saas="ask" data-id="${p.id}"><i class="fa-solid fa-comment-dots"></i> Pitch</button><button data-saas="quote" data-id="${p.id}"><i class="fa-solid fa-file-invoice"></i> Quote</button>${p.demo_url ? `<button data-saas="demo" data-id="${p.id}"><i class="fa-solid fa-play"></i></button>` : ''}<button data-saas="editp" data-id="${p.id}"><i class="fa-solid fa-pen"></i></button><button class="danger" data-saas="delp" data-id="${p.id}"><i class="fa-solid fa-trash"></i></button></div></div>`;
+        }
+        function saasSubCard(s) {
+            const st = saasSt(s);
+            const btns = [
+                st.key === 'due' || st.key === 'ok' ? `<button class="main" data-saas="paid" data-id="${s.id}"><i class="fa-solid fa-circle-check"></i> Paid</button>` : '',
+                saasLive(s) ? `<button data-saas="upd" data-id="${s.id}" title="Sold a paid update"><i class="fa-solid fa-arrow-up-from-bracket"></i> Update sold</button>` : '',
+                s.whatsapp ? `<button data-saas="wa" data-id="${s.id}"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i></button>` : '',
+                `<button data-saas="edits" data-id="${s.id}"><i class="fa-solid fa-pen"></i></button><button class="danger" data-saas="dels" data-id="${s.id}"><i class="fa-solid fa-trash"></i></button>`].join('');
+            return `<div class="glass-card mnt-card ${st.tone}"><div class="mnt-top"><div><h4 class="dom-name">${escapeHtml(s.customer)}</h4><div class="mnt-sub">${escapeHtml(s.product || '')}${s.version ? ' · v' + escapeHtml(s.version) : ''}</div><div style="margin-top:.5rem"><span class="mnt-pill">${escapeHtml(st.label)}</span></div></div>${saasRing(s, st)}</div>
+                <div class="mnt-meta"><div><span>${saasIsSub(s) ? 'Pays' : 'Billing'}</span><b>${saasIsSub(s) ? fmtMoney(s.amount || 0) + ' / ' + (s.cycle_months || 3) + ' mo' : 'One-time + updates'}</b></div><div><span>Next due</span><b>${s.next_due ? fmtDate(s.next_due) : '—'}</b></div><div><span>Install paid</span><b>${s.install_paid ? fmtMoney(s.install_paid) : '—'}</b></div><div><span>Collected so far</span><b>${fmtMoney(saasCollected(s))}</b></div></div>
+                ${s.note ? `<div class="fol-note">${escapeHtml(s.note)}</div>` : ''}<div class="mnt-btns">${btns}</div></div>`;
+        }
+        function saasRevenueHtml() {
+            const P = saasProds(), S = saasSubs(), rows = P.map(p => { const l = S.filter(s => s.product === p.name); return { n: p.name, mrr: l.reduce((a, s) => a + saasSubMrr(s), 0), tot: l.reduce((a, s) => a + saasCollected(s), 0), c: l.filter(saasLive).length }; });
+            const mx = Math.max(1, ...rows.map(r => r.mrr)), nx = S.filter(s => saasSt(s).d != null && saasLive(s)).sort((a, b) => saasSt(a).d - saasSt(b).d).slice(0, 6);
+            return `<div class="sx-rev"><div class="glass-card"><div class="section-title">Monthly recurring by product</div>${rows.length ? rows.map(r => `<div class="sx-row"><div><span>${escapeHtml(r.n)} · ${r.c} customer(s)</span><b>${fmtMoney(Math.round(r.mrr))}</b></div><i style="width:${Math.max(4, Math.round(r.mrr / mx * 100))}%"></i><small style="color:var(--text-muted)">Collected so far ${fmtMoney(r.tot)}</small></div>`).join('') : '<p class="pa-empty">No products yet.</p>'}</div>
+                <div class="glass-card"><div class="section-title">Next renewals</div>${nx.length ? nx.map(s => `<div class="pa-m"><span>${escapeHtml(s.customer)}<br><small style="color:var(--text-muted)">${escapeHtml(s.product)} · ${fmtDate(s.next_due)}</small></span><b style="color:${saasSt(s).tone === 'red' ? '#EE5D50' : saasSt(s).tone === 'amber' ? '#FFB100' : '#05CD99'}">${fmtMoney(s.amount || 0)}</b></div>`).join('') : '<p class="pa-empty">No upcoming renewals.</p>'}</div></div>`;
+        }
+        function renderSaas() {
+            const grid = mntEl('saasGrid'); if (!grid) return;
+            const su = mntEl('saasSetup'); if (su) su.innerHTML = saasErr ? MNT_SETUP_HTML(saasErr).replace('maintenance-folders-setup.sql', 'saas-setup.sql') : '';
+            const P = saasProds(), S = saasSubs(), live = S.filter(saasLive), due = S.filter(s => saasSt(s).key === 'due'), q = mntNorm(SAAS.q), mrr = saasMrr();
+            setText('saasSub', P.length + ' product(s) · ' + live.length + ' active customer(s)' + (due.length ? ' · ' + due.length + ' renewal(s) due' : ''));
+            mntEl('saasHero').innerHTML = `<small>Monthly recurring revenue</small><div class="v">${fmtMoney(Math.round(mrr))}</div><div class="mnt-sub">${fmtMoney(Math.round(mrr * 12))} per year · ${live.length} active customer(s)</div><div class="pa-btns"><button class="go" data-sxact="newprod"><i class="fa-solid fa-plus"></i> New product</button><button data-sxact="newcust"><i class="fa-solid fa-user-plus"></i> Add customer</button></div>`;
+            mntEl('saasKpis').innerHTML = [['Products', P.length], ['Customers', live.length], ['Renewals due', due.length], ['Collected', fmtMoney(S.reduce((a, s) => a + saasCollected(s), 0))]].map(k => `<div class="sx-kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+            const bd = mntEl('navBadgeSaas'); if (bd) { bd.textContent = due.length; bd.style.display = due.length ? '' : 'none'; }
+            const tab = (k, l, n) => `<button class="mnt-chip ${SAAS.tab === k ? 'on' : ''}" data-saastab="${k}">${l}${n === '' ? '' : '<b>' + n + '</b>'}</button>`;
+            mntEl('saasTabs').innerHTML = tab('products', 'Products', P.length) + tab('customers', 'Customers', S.length) + tab('due', 'Renewals due', due.length) + tab('revenue', 'Revenue', '');
+            let html;
+            if (SAAS.tab === 'revenue') html = saasRevenueHtml();
+            else if (SAAS.tab === 'products') { const l = P.filter(p => !q || mntNorm([p.name, p.category, p.tagline, p.features].join(' ')).includes(q)); html = l.length ? l.map(saasProdCard).join('') : '<div class="mnt-empty">No products yet.<br>Tap <b>New product</b> to add your first one: name, starting price, pay-again cycle, install fee.</div>'; }
+            else { const l = S.filter(s => (SAAS.tab !== 'due' || saasSt(s).key === 'due') && (!q || mntNorm([s.customer, s.product, s.note].join(' ')).includes(q))).sort((a, b) => (saasSt(a).d ?? 9999) - (saasSt(b).d ?? 9999)); html = l.length ? l.map(saasSubCard).join('') : '<div class="mnt-empty">Nothing here yet.</div>'; }
+            grid.innerHTML = html;
+            const ch = mntEl('saasChips'); const f = P[0];
+            ch.innerHTML = ['Snapshot', 'Renewals due', 'Best seller', ...(f ? ['Price of ' + f.name, 'Pitch for ' + f.name, 'Quote ' + f.name + ' 12 months'] : []), 'What can you do?'].map(x => `<button class="ai-chip" data-q="${escapeHtml(x)}">${escapeHtml(x)}</button>`).join('');
+            saasBind();
+            if (!SAAS.greeted && (moduleCache.saas_products)) { SAAS.greeted = true; saasAdd(saasGreet(), 'bot'); }
+        }
+        function saasBind() {
+            if (SAAS.bound) return; SAAS.bound = true;
+            mntEl('saasSend').onclick = () => saasSend(); mntEl('saasInput').addEventListener('keydown', e => { if (e.key === 'Enter') saasSend(); });
+            mntEl('saasChips').addEventListener('click', e => { const c = e.target.closest('.ai-chip'); if (c) saasSend(c.dataset.q); });
+            mntEl('saasChatBody').addEventListener('click', e => {
+                const c = e.target.closest('.ai-chip'); if (c) return saasSend(c.dataset.q);
+                const a = e.target.closest('[data-sxact]'); if (a) saasAct(a.dataset.sxact);
+            });
+            document.querySelectorAll('.sx-tabs button').forEach(b => b.onclick = () => { document.querySelectorAll('.sx-tabs button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('saas').classList.toggle('sx-show-chat', b.dataset.t === 'chat'); });
+        }
+        function saasAct(a) {
+            if (a === 'newprod') openAddModal('saas_products'); else if (a === 'newcust') openAddModal('saas_subs');
+            else if (a === 'pcopy') folCopy(SAAS.pitch, 'Copied'); else if (a === 'pwa') window.open('https://wa.me/?text=' + encodeURIComponent(SAAS.pitch), '_blank');
+            else if (a === 'tabdue') { SAAS.tab = 'due'; renderSaas(); document.getElementById('saas').classList.remove('sx-show-chat'); }
+        }
+        function saasPitch(p) {
+            const f = String(p.features || '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 5).map(x => '• ' + x).join('\n');
+            return `Hi! Meet *${p.name}* by Feczo${p.tagline ? ': ' + p.tagline : ''}.\n\n${f}\n\nPrice: ${saasPriceLine(p)}.\n${p.demo_url ? 'Demo: ' + p.demo_url + '\n' : ''}Reply "Demo" and we will set it up for your business.`;
+        }
+        /* ---- chat ---- */
+        function saasAdd(html, sender) {
+            const body = mntEl('saasChatBody'), row = document.createElement('div'); row.className = 'ai-msg ' + sender;
+            row.innerHTML = `<div class="ai-msg-bubble">${html}</div>`; body.appendChild(row);
+            if (sender === 'bot') { row.classList.add('rv-in'); try { aiReveal(row.firstElementChild, body); } catch (e) { } }
+            body.scrollTop = body.scrollHeight; return row;
+        }
+        function saasTyping() {
+            const body = mntEl('saasChatBody'), row = document.createElement('div'); row.className = 'ai-msg bot';
+            row.innerHTML = '<div class="ai-msg-bubble"><div class="ai-typing"><span></span><span></span><span></span><span class="ai-think-t">Checking your products…</span></div></div>'; body.appendChild(row);
+            const L = ['Checking your products…', 'Counting your customers…', 'Doing the maths…', 'One sec…']; let k = 0; const lab = row.querySelector('.ai-think-t');
+            row._iv = setInterval(() => { k = (k + 1) % L.length; lab.textContent = L[k]; }, 600); body.scrollTop = body.scrollHeight; return row;
+        }
+        async function saasSend(text) {
+            const i = mntEl('saasInput'), q = (text || i.value).trim(); if (!q || SAAS.busy) return;
+            SAAS.busy = true; i.value = ''; saasAdd(escapeHtml(q), 'user'); const row = saasTyping(), t0 = Date.now(); let html;
+            try { html = saasAnswer(q); } catch (e) { console.error(e); html = 'Oops boss, something went wrong: ' + escapeHtml(e.message || 'unknown'); }
+            const w = 800 - (Date.now() - t0); if (w > 0) await new Promise(r => setTimeout(r, w));
+            clearInterval(row._iv); row.remove(); saasAdd(html, 'bot'); SAAS.busy = false; i.focus();
+        }
+        const saasFu = (...q) => '<div class="sx-fu">' + q.map(x => `<button class="ai-chip" data-q="${escapeHtml(x)}">${escapeHtml(x)}</button>`).join('') + '</div>';
+        function saasGreet() {
+            const P = saasProds(), S = saasSubs(), due = S.filter(s => saasSt(s).key === 'due'), h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+            if (!P.length) return `${g}, boss! No SaaS products yet. Add your first one to get started.<div class="pa-btns"><button class="go" data-sxact="newprod">New product</button></div>`;
+            return `${g}, boss! ` + (due.length ? `${due.length} renewal${due.length > 1 ? 's are' : ' is'} due.` : 'No renewals due today.') + '<br>' + aiStat('fa-arrow-trend-up', 'MRR ' + fmtMoney(Math.round(saasMrr()))) + aiStat('fa-users', S.filter(saasLive).length + ' customers') + saasFu(due.length ? 'Renewals due' : 'Snapshot', 'Best seller', 'What can you do?');
+        }
+        function saasAnswer(q) {
+            const t = q.toLowerCase(), P = saasProds(), S = saasSubs(), live = S.filter(saasLive), has = r => r.test(t), B = s => `<strong>${escapeHtml(String(s))}</strong>`;
+            let p = P.find(x => t.includes(x.name.toLowerCase())) || P.find(x => x.category && x.category !== 'Other' && t.includes(x.category.toLowerCase()));
+            if (!p && SAAS.last && has(/\b(it|its|that|this|adhu|idhu|ithu|athu)\b|^(and|also|what about)\b/)) p = SAAS.last;
+            if (p) SAAS.last = p;
+            const feats = p ? String(p.features || '').split('\n').map(x => x.trim()).filter(Boolean) : [];
+            if (has(/^(hi|hello|hey|vanakkam|hii)\b/)) return saasGreet();
+            if (has(/what can you do|help|enna panna|commands/)) return 'I can help with:<ul><li>Prices, features, install and update fees</li><li>Quotes: <i>"quote gym 12 months"</i></li><li>WhatsApp pitch for any product</li><li>Customers, renewals due, MRR, best seller</li></ul>' + saasFu('Snapshot', 'Renewals due', 'Compare prices');
+            if (!P.length && !has(/add|new/)) return 'No products yet. Let us add one first.<div class="pa-btns"><button class="go" data-sxact="newprod">New product</button></div>';
+            if (has(/add|new|create/) && has(/customer|client/)) return 'Opening the customer form.<div class="pa-btns"><button class="go" data-sxact="newcust">Add customer</button></div>';
+            if (has(/add|new|create/) && has(/product/)) return 'Opening the product form.<div class="pa-btns"><button class="go" data-sxact="newprod">New product</button></div>';
+            if (has(/snapshot|summary|overview|status|how.*going/)) { const due = S.filter(s => saasSt(s).key === 'due'); return B('Snapshot') + '<br>' + aiStat('fa-cubes', P.length + ' products') + aiStat('fa-users', live.length + ' active customers') + aiStat('fa-arrow-trend-up', 'MRR ' + fmtMoney(Math.round(saasMrr()))) + aiStat('fa-bell', due.length + ' due') + aiStat('fa-indian-rupee-sign', fmtMoney(S.reduce((a, s) => a + saasCollected(s), 0)) + ' collected') + saasFu('Renewals due', 'Best seller'); }
+            if (has(/best|top|most|popular|earn.*most/)) { const r = P.map(x => ({ x, c: live.filter(s => s.product === x.name).length, m: live.filter(s => s.product === x.name).reduce((a, s) => a + saasSubMrr(s), 0) })).sort((a, b) => b.m - a.m || b.c - a.c)[0]; return r.c ? `${B(r.x.name)} is your best seller: ${r.c} customer(s), ${fmtMoney(Math.round(r.m))} per month.` + saasFu('Price of ' + r.x.name, 'Pitch for ' + r.x.name) : 'No customers yet, so no best seller. Add your first customer.<div class="pa-btns"><button class="go" data-sxact="newcust">Add customer</button></div>'; }
+            if (has(/mrr|revenue|income|earning|collect/)) { if (p) { const l = S.filter(s => s.product === p.name); return `${B(p.name)}: ` + aiStat('fa-arrow-trend-up', 'MRR ' + fmtMoney(Math.round(l.reduce((a, s) => a + saasSubMrr(s), 0)))) + aiStat('fa-indian-rupee-sign', fmtMoney(l.reduce((a, s) => a + saasCollected(s), 0)) + ' collected'); } return 'MRR ' + B(fmtMoney(Math.round(saasMrr()))) + ` (about ${B(fmtMoney(Math.round(saasMrr() * 12)))} per year) from ${live.length} active customer(s).`; }
+            if (has(/due|renew|pending|overdue|expir|next payment/)) { const d = S.filter(s => saasSt(s).key === 'due').sort((a, b) => saasSt(a).d - saasSt(b).d); return d.length ? `${d.length} renewal(s) need attention:<br>` + d.map(s => `• ${escapeHtml(s.customer)} (${escapeHtml(s.product)}): ${escapeHtml(saasSt(s).label)}, ${fmtMoney(s.amount || 0)}`).join('<br>') + '<div class="pa-btns"><button class="go" data-sxact="tabdue">Open renewals</button></div>' : 'No renewals due right now. All customers are paid up.'; }
+            if (has(/customer|client|subscriber|who.*(using|bought)/)) { const l = (p ? S.filter(s => s.product === p.name) : S).filter(saasLive); return l.length ? `${l.length} active customer(s)${p ? ' on ' + B(p.name) : ''}:<br>` + l.map(s => `• ${escapeHtml(s.customer)}${p ? '' : ' (' + escapeHtml(s.product) + ')'}`).join('<br>') : 'No active customers yet.<div class="pa-btns"><button class="go" data-sxact="newcust">Add customer</button></div>'; }
+            if (has(/compare|vs\b|difference/)) return B('Price comparison') + '<br>' + P.map(x => `<div class="sx-line"><span>${escapeHtml(x.name)}</span><b>${fmtMoney(saasQuote(x, 12, 0).total)} / year 1</b></div>`).join('');
+            if (has(/quote|estimate|year|month|total cost/) && !p) return 'Which product? Tell me like <i>"quote gym 12 months"</i>.' + saasFu(...P.slice(0, 3).map(x => 'Quote ' + x.name + ' 12 months'));
+            if (p) {
+                if (has(/quote|estimate|year|month|total cost|how much.*(for|in)/)) {
+                    const mm = t.match(/(\d+)\s*(month|mon|mo\b|m\b|year|yr)/), months = mm ? Number(mm[1]) * (/y/.test(mm[2]) ? 12 : 1) : 12, um = t.match(/(\d+)\s*update/), qt = saasQuote(p, months, um ? Number(um[1]) : 0);
+                    SAAS.pitch = `Quote: ${p.name}${saasIsSub(p) ? ' for ' + months + ' months' : ''}\n` + qt.lines.map(l => `${l[0]}: ${fmtMoney(l[1])}`).join('\n') + `\nTotal: ${fmtMoney(qt.total)}`;
+                    return `${B(p.name)} quote${saasIsSub(p) ? ' for ' + months + ' months' : ''}:` + qt.lines.map(l => `<div class="sx-line"><span>${escapeHtml(l[0])}</span><b>${fmtMoney(l[1])}</b></div>`).join('') + aiStat('fa-indian-rupee-sign', 'Total ' + fmtMoney(qt.total)) + '<div class="pa-btns"><button class="go" data-sxact="pwa">Send on WhatsApp</button><button data-sxact="pcopy">Copy</button></div>';
+                }
+                if (has(/pitch|message|whatsapp|send|sell|share/)) { SAAS.pitch = saasPitch(p); return `Here is a message for ${B(p.name)}:<br><br>${escapeHtml(SAAS.pitch).replace(/\n/g, '<br>')}<div class="pa-btns"><button class="go" data-sxact="pwa">Send on WhatsApp</button><button data-sxact="pcopy">Copy</button></div>`; }
+                if (has(/feature|include|inside|what.*(get|have)|irukku/)) return `${B(p.name)} includes:<br>` + (feats.length ? feats.map(f => '✓ ' + escapeHtml(f)).join('<br>') : 'No features added yet.') + saasFu('Price of ' + p.name, 'Pitch for ' + p.name);
+                if (has(/install|setup/)) return p.install_fee ? `${B(p.name)} install / setup fee is ${B(fmtMoney(p.install_fee))}.` : `No separate install fee for ${B(p.name)}.`;
+                if (has(/update|upgrade|version/)) return `${B(p.name)} is on version ${B(p.version || '1.0')}. ${p.update_fee ? 'Each paid update costs ' + B(fmtMoney(p.update_fee)) + '.' : 'No paid update price set.'}`;
+                if (has(/demo|link|try/)) return p.demo_url ? `Demo: <a href="${escapeHtml(folUrl(p.demo_url))}" target="_blank" style="color:#22D3EE">${escapeHtml(p.demo_url)}</a>` : 'No demo link added yet. Add one in Edit.';
+                const n = live.filter(s => s.product === p.name).length;
+                return `${B(p.name)} <small style="color:var(--text-muted)">${escapeHtml(p.category || '')}</small><br>${escapeHtml(p.tagline || '')}<br>` + aiStat('fa-tag', escapeHtml(saasPriceLine(p))) + aiStat('fa-users', n + ' customers') + aiStat('fa-code-branch', 'v' + escapeHtml(p.version || '1.0')) + saasFu('Features of ' + p.name, 'Quote ' + p.name + ' 12 months', 'Pitch for ' + p.name);
+            }
+            if (has(/price|cost|rate|fee|how much|evlo|vilai/)) return B('Prices') + '<br>' + P.map(x => `• ${B(x.name)}: ${escapeHtml(saasPriceLine(x))}`).join('<br>');
+            if (has(/product|available|offer|list|what do|enna/)) return B('Products') + '<br>' + P.map(x => `• ${B(x.name)} (${escapeHtml(x.category || '')}): ${escapeHtml(saasPriceLine(x))}`).join('<br>');
+            return 'Not sure about that one. I know prices, features, quotes, pitches, customers, renewals and MRR.' + saasFu('What can you do?', 'Snapshot');
+        }
+        async function saasPaid(id) {
+            const s = saasSubs().find(x => String(x.id) === String(id)); if (!s) return;
+            const a = prompt('Amount received (₹) from ' + s.customer, s.amount || ''); if (a === null) return; const amt = Number(a) || 0;
+            const cur = mntD(s.next_due || todayISO()), base = daysFrom(cur) < -45 ? todayISO() : cur;
+            const u = await sb.from('saas_subs').update({ next_due: addMonths(base, s.cycle_months || 3), last_paid: todayISO(), total_paid: (Number(s.total_paid) || 0) + amt, status: 'Active' }).eq('id', s.id);
+            if (u.error) return showToast(u.error.message, 'info'); showToast('Payment saved'); loadModule('saas_subs');
+        }
+        async function saasUpdateSold(id) {
+            const s = saasSubs().find(x => String(x.id) === String(id)); if (!s) return; const pr = saasProd(s.product);
+            const v = prompt('New version installed for ' + s.customer + ' (blank to keep ' + (s.version || '-') + ')', ''); if (v === null) return;
+            const a = prompt('Update charge (₹)', pr && pr.update_fee || ''); if (a === null) return;
+            const u = await sb.from('saas_subs').update({ version: v.trim() || s.version || (pr && pr.version) || null, updates_total: (Number(s.updates_total) || 0) + (Number(a) || 0) }).eq('id', s.id);
+            if (u.error) return showToast(u.error.message, 'info'); showToast('Update recorded'); loadModule('saas_subs');
+        }
+        function saasAlerts(out) {
+            saasSubs().filter(s => saasSt(s).key === 'due').forEach(s => { const st = saasSt(s); out.push({ d: st.d, tone: st.tone, title: `${s.product}: ${s.customer}`, sub: `${st.label} · ${fmtMoney(s.amount || 0)} · ${fmtDate(s.next_due)}`, btn: 'Paid', act: `saasPaid('${s.id}')` }); });
+        }
+        function saasPopItems(out, dis, snz, day, nowMs) {
+            saasSubs().filter(s => saasSt(s).key === 'due').forEach(s => {
+                const st = saasSt(s), key = 'sb' + s.id + '|' + s.next_due; if (dis[key] === day || (snz[key] || 0) > nowMs) return;
+                out.push({ key, kind: 'saas', id: s.id, pri: st.d < 0 ? 0.4 : st.d === 0 ? 1.9 : 3.6 + st.d, tone: st.tone, icon: 'fa-cloud', tag: 'SaaS · ' + st.label, title: s.customer, sub: s.product + ' · ' + fmtMoney(s.amount || 0) });
+            });
+        }
+        function saasNotifyCheck() {
+            saasSubs().filter(s => saasSt(s).key === 'due').forEach(s => fzNotify('sb' + s.id + s.next_due + todayISO(), 'Subscription payment due', `${s.customer} (${s.product}): ${saasSt(s).label}, ${fmtMoney(s.amount || 0)}`));
+        }
+        document.addEventListener('click', e => {
+            const t = e.target; if (!t || !t.closest) return;
+            const tb = t.closest('[data-saastab]'); if (tb) { SAAS.tab = tb.dataset.saastab; renderSaas(); return; }
+            const x = t.closest('#saasGrid [data-sxact],#saasHero [data-sxact]'); if (x) { saasAct(x.dataset.sxact); return; }
+            const b = t.closest('[data-saas]'); if (!b) return; const a = b.dataset.saas, id = b.dataset.id;
+            const p = saasProds().find(y => String(y.id) === String(id)), s = saasSubs().find(y => String(y.id) === String(id));
+            const ask = q => { document.getElementById('saas').classList.add('sx-show-chat'); saasSend(q); };
+            if (a === 'ask' && p) ask('pitch for ' + p.name); else if (a === 'quote' && p) ask('quote ' + p.name + ' 12 months');
+            else if (a === 'demo' && p) window.open(folUrl(p.demo_url), '_blank');
+            else if (a === 'editp') openEditModal('saas_products', id); else if (a === 'delp') deleteRecord('saas_products', id);
+            else if (a === 'edits') openEditModal('saas_subs', id); else if (a === 'dels') deleteRecord('saas_subs', id);
+            else if (a === 'paid') saasPaid(id); else if (a === 'upd') saasUpdateSold(id);
+            else if (a === 'wa' && s) window.open('https://wa.me/' + waDigits(s.whatsapp) + '?text=' + encodeURIComponent(`Hi ${s.customer}, your ${s.product} payment of ${fmtMoney(s.amount || 0)} is due${s.next_due ? ' on ' + fmtDate(s.next_due) : ''}. Please pay to keep the service running. Thank you, Feczo.`), '_blank');
+        });
+
                 /* ---------- click handling for both sections ---------- */
         document.addEventListener('click', async e => {
             const t = e.target; if (!t || !t.closest) return;
@@ -5131,10 +5444,11 @@
             });
             mntPopItems(out, dis, snz, day, nowMs);
             domPopItems(out, dis, snz, day, nowMs);
+            saasPopItems(out, dis, snz, day, nowMs);
             return out.sort((a, b) => a.pri - b.pri);
         }
         function fzPopCard(it) {
-            const btns = it.kind === 'dom' ? '<button class="go" data-act="domrenew">Renew now</button><button data-act="snooze">Remind later</button>' : it.kind === 'mnt' ? '<button class="go" data-act="mntpay">Mark paid</button><button data-act="snooze">Remind later</button>' : it.kind === 'bill'
+            const btns = it.kind === 'saas' ? '<button class="go" data-act="saaspay">Mark paid</button><button data-act="snooze">Remind later</button>' : it.kind === 'dom' ? '<button class="go" data-act="domrenew">Renew now</button><button data-act="snooze">Remind later</button>' : it.kind === 'mnt' ? '<button class="go" data-act="mntpay">Mark paid</button><button data-act="snooze">Remind later</button>' : it.kind === 'bill'
                 ? '<button class="go" data-act="pay">Mark paid</button><button data-act="snooze">Remind later</button>'
                 : '<button class="go" data-act="done">Done</button><button data-act="snooze">Snooze 10 min</button>';
             return `<div class="fz-pop-card ${it.tone}" data-key="${escapeHtml(it.key)}"><i class="fz-pop-aura"></i><i class="fz-pop-aura b"></i><i class="fz-pop-sp s1"></i><i class="fz-pop-sp s2"></i><i class="fz-pop-sp s3"></i><i class="fz-pop-sp s4"></i><i class="fz-pop-sp s5"></i><div class="fz-pop-ico"><i class="fa-solid ${it.icon}"></i></div><div class="fz-pop-body"><div class="fz-pop-tag">${escapeHtml(it.tag)}</div><b class="fz-pop-t">${escapeHtml(it.title)}</b><div class="fz-pop-s">${escapeHtml(it.sub)}</div>${it.ts ? `<span class="fz-pop-cd" data-ts="${it.ts}"></span>` : ''}<div class="fz-pop-btns">${btns}<button data-act="open">View all</button></div></div><button class="fz-pop-x" data-act="close" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button><i class="fz-pop-line"></i></div>`;
@@ -5186,6 +5500,7 @@
             else if (act === 'done') { await markMeetingDone(it.id); fzPopCheck(); }
             else if (act === 'pay') { await markBillPaid(it.id); setTimeout(fzPopCheck, 600); }
             else if (act === 'mntpay') { st.s[it.key] = Date.now() + 30 * 60000; fzPopSave(st); fzPopRemove(card); mntMarkPaid(it.id); }
+            else if (act === 'saaspay') { st.s[it.key] = Date.now() + 30 * 60000; fzPopSave(st); fzPopRemove(card); saasPaid(it.id); }
             else if (act === 'domrenew') { st.s[it.key] = Date.now() + 30 * 60000; fzPopSave(st); fzPopRemove(card); domRenew(it.id); }
         });
         setInterval(fzPopTick, 1000);
@@ -5208,7 +5523,7 @@
             if (e.target.closest('#fzEnableNotif')) fzEnablePush();
         });
         function labelFor(modKey) {
-            return { employees: 'Employee', attendance: 'Attendance Record', payroll: 'Payslip', inventory: 'Asset', invoices: 'Invoice', clients: 'Client', tickets: 'Ticket', leads: 'Lead', notes: 'Note', cash_bank: 'Cash/Bank Entry', expenses: 'Expense', recurring_bills: 'Recurring Bill', meetings: 'Meeting', maintenance_plans: 'Maintenance Plan', maintenance_payments: 'Payment', project_folders: 'Project Folder', domains: 'Domain' }[modKey] || modKey;
+            return { employees: 'Employee', attendance: 'Attendance Record', payroll: 'Payslip', inventory: 'Asset', invoices: 'Invoice', clients: 'Client', tickets: 'Ticket', leads: 'Lead', notes: 'Note', cash_bank: 'Cash/Bank Entry', expenses: 'Expense', recurring_bills: 'Recurring Bill', meetings: 'Meeting', maintenance_plans: 'Maintenance Plan', maintenance_payments: 'Payment', project_folders: 'Project Folder', domains: 'Domain', saas_products: 'SaaS Product', saas_subs: 'Customer' }[modKey] || modKey;
         }
 
         function closeModal() {
@@ -8232,6 +8547,7 @@
                 invOver: unpaid.filter(i => i.overdue), invDue7: unpaid.filter(i => !i.overdue && i.daysToDue !== null && i.daysToDue <= 7), outstanding: aiSum(unpaid, 'bal'),
                 billsOver: bills.filter(b => daysFrom(b.next_due) < 0), billsSoon: bills.filter(b => { const d = daysFrom(b.next_due); return d >= 0 && d <= (b.remind_days ?? 3); }), billsTom: bills.filter(b => b.next_due === tom),
                 meetToday: sched.filter(m => m.meeting_date === today), meetTom: sched.filter(m => m.meeting_date === tom),
+                saasDue: saasSubs().filter(s => saasSt(s).key === 'due'),
                 domOver: domRows().filter(r => domActive(r) && domSt(r).d < 0), domSoon: domRows().filter(r => { const s = domSt(r); return domActive(r) && s.key === 'due'; }),
                 mntOver: mntPlans().filter(p => p.status === 'Active' && daysFrom(mntD(p.next_due)) < 0), mntSoon: mntPlans().filter(p => { const x = daysFrom(mntD(p.next_due)); return p.status === 'Active' && x >= 0 && x <= (p.remind_days ?? 7); }),
                 tasksOver: tasks.filter(t => t.due_date && String(t.due_date).slice(0, 10) < today), leavesPend: AI.leaves().filter(l => l.status === 'Pending'),
@@ -8264,6 +8580,7 @@
             if (d.billsSoon.length) A.push(row('amber', 'fa-bell', `${d.billsSoon.length} bill(s) due soon`, fzNames(d.billsSoon, b => b.title + ' ' + fmtMoney(b.amount) + ' (' + (daysFrom(b.next_due) === 0 ? 'today' : daysFrom(b.next_due) + 'd') + ')'), 'expenses'));
             if (d.mntOver.length) A.push(row('red', 'fa-screwdriver-wrench', `${d.mntOver.length} maintenance payment(s) overdue · ${fmtMoney(d.mntOver.reduce((a, p) => a + (Number(p.amount) || 0), 0))}`, fzNames(d.mntOver, p => p.client), 'maintenance'));
             if (d.mntSoon.length) A.push(row('amber', 'fa-screwdriver-wrench', `${d.mntSoon.length} maintenance renewal(s) due soon`, fzNames(d.mntSoon, p => p.client + ' ' + fmtMoney(p.amount)), 'maintenance'));
+            if (d.saasDue.length) A.push(row('amber', 'fa-cloud', `${d.saasDue.length} SaaS renewal(s) due`, fzNames(d.saasDue, s => s.customer + ' (' + s.product + ')'), 'saas'));
             if (d.domOver.length) A.push(row('red', 'fa-globe', `${d.domOver.length} domain(s) expired`, fzNames(d.domOver, r => r.domain_name), 'domains'));
             if (d.domSoon.length) A.push(row('amber', 'fa-globe', `${d.domSoon.length} domain(s) to renew soon`, fzNames(d.domSoon, r => r.domain_name + ' (' + domSt(r).d + 'd)'), 'domains'));
             if (d.tasksOver.length) A.push(row('red', 'fa-list-check', `${d.tasksOver.length} task(s) overdue`, fzNames(d.tasksOver, t => t.title), 'projects'));
