@@ -1,5 +1,5 @@
 // Feczo service worker: installable app shell + push notifications
-const CACHE = 'feczo-shell-v12';
+const CACHE = 'feczo-shell-v14';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/badge-96.png', './icons/android-maskable-512.png', './icons/splash-portrait.jpg', './icons/splash-landscape.jpg'];
 
 self.addEventListener('install', e => {
