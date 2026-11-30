@@ -1854,12 +1854,12 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
 .fdc-b:hover{transform:translateY(-3px);border-color:rgba(var(--gl),.7);background:rgba(var(--gl),.2)}
 .fdc-b.main{background:linear-gradient(135deg,var(--c2),var(--c3));border-color:rgba(255,255,255,.3);box-shadow:0 10px 22px -8px rgba(var(--gl),.8)}
 .fdc-b.danger:hover{border-color:#ee5d50;background:rgba(238,93,80,.25)}
-.fdc-b.ic{padding:.65rem .85rem}.fdc-b.sp{margin-left:auto}
+.fdc-b.ic{padding:.65rem .85rem}.fdc-b.fdc-sp{margin-left:auto}
 .fdc .mnt-link{color:var(--c1);font-weight:700;cursor:pointer}
 .fol-dm-box.fresh .fdc>*{animation:fdcUp .55s cubic-bezier(.2,.8,.2,1) both}
 .fol-dm-box.fresh .fdc>:nth-child(2){animation-delay:.07s}.fol-dm-box.fresh .fdc>:nth-child(3){animation-delay:.14s}.fol-dm-box.fresh .fdc>:nth-child(4){animation-delay:.21s}.fol-dm-box.fresh .fdc>:nth-child(5){animation-delay:.28s}.fol-dm-box.fresh .fdc>:nth-child(6){animation-delay:.35s}.fol-dm-box.fresh .fdc>:nth-child(7){animation-delay:.42s}
 .fol-dm-box.fresh .fdc-ico{animation:fdcIco .7s cubic-bezier(.2,.9,.3,1.3) both}
-@media (max-width:520px){.fdc{padding:1.3rem 1rem 1.2rem}.fdc-grid{grid-template-columns:1fr}.fdc-tt h3{font-size:1.2rem}.fdc-ico{width:60px;height:60px}.fdc-b.sp{margin-left:0}}
+@media (max-width:520px){.fdc{padding:1.3rem 1rem 1.2rem}.fdc-grid{grid-template-columns:1fr}.fdc-tt h3{font-size:1.2rem}.fdc-ico{width:60px;height:60px}.fdc-b.fdc-sp{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.fol-dm-box.fresh,.fol-dm-box.fresh .fdc>*,.fol-dm-box.fresh .fdc-ico{animation:none}}
 
 /* ===== Glass domain folders ===== */
@@ -5645,7 +5645,7 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
                 r.repo_url ? bt('repo', 'fa-brands fa-github', 'Repo') : '',
                 folSbRef(r) ? bt('sbdash', 'fa-solid fa-database', 'Supabase') : '',
                 r.status !== 'Archived' ? bt('backup', 'fa-solid fa-cloud-arrow-up', 'Backed up') : '',
-                bt('edit', 'fa-solid fa-pen', '', 'ic sp'),
+                bt('edit', 'fa-solid fa-pen', '', 'ic fdc-sp'),
                 bt('del', 'fa-solid fa-trash', '', 'ic danger')
             ].join('');
             const bcol = b.tone === 'red' ? 'color:#ff7a6e' : b.tone === 'amber' ? 'color:#ffc233' : '';
@@ -5837,7 +5837,7 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
                 link ? bt('open', 'fa-solid fa-arrow-up-right-from-square', escapeHtml(r.registrar || 'Platform')) : '',
                 r.whatsapp ? `<button class="fdc-b" data-dom="wa" data-id="${r.id}" title="Send renewal reminder on WhatsApp"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Remind</button>` : '',
                 bt('visit', 'fa-solid fa-globe', 'Visit'), bt('copy', 'fa-regular fa-copy', 'Copy'),
-                bt('edit', 'fa-solid fa-pen', '', 'ic sp'), bt('del', 'fa-solid fa-trash', '', 'ic danger')
+                bt('edit', 'fa-solid fa-pen', '', 'ic fdc-sp'), bt('del', 'fa-solid fa-trash', '', 'ic danger')
             ].join('');
             const chips = [`<span style="${r.auto_renew === 'Yes' ? 'color:#05CD99' : 'color:#FFB100'}"><i class="fa-solid fa-rotate"></i>Auto-renew ${r.auto_renew === 'Yes' ? 'ON' : 'OFF'}</span>`, `<span><i class="fa-solid fa-wallet"></i>${escapeHtml(r.paid_by || 'Feczo (me)')} pays</span>`, r.project_name ? `<span><i class="fa-solid fa-diagram-project"></i>${escapeHtml(r.project_name)}</span>` : ''].join('');
             return `<div class="fdc dmd">
