@@ -3691,9 +3691,9 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
                 ],
                 render(row) {
                     const cls = row.status === 'Active' ? 'status-active' : 'status-leave';
-                    const avatarBg = row.photo_url ? row.photo_url : `https://i.pravatar.cc/150?u=${row.id}`;
+                    const avatarBg = row.photo_url || '';
                     return `<tr>
-                        <td><div class="emp-cell"><div class="emp-avatar" style="background:url('${escapeHtml(avatarBg)}') center/cover;"></div>
+                        <td><div class="emp-cell"><div class="emp-avatar" style="${avatarBg ? `background:url('${escapeHtml(avatarBg)}') center/cover;` : 'background:#334155;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;'}">${avatarBg ? '' : escapeHtml(String(row.name || '?').trim().charAt(0).toUpperCase())}</div>
                             <div><div class="emp-name">${escapeHtml(row.name)}</div><div class="emp-role">${escapeHtml(row.role)}</div></div></div></td>
                         <td style="font-weight:500;">${escapeHtml(row.dept)}</td>
                         <td style="color:var(--text-muted);">${escapeHtml(row.role)}</td>
@@ -4742,11 +4742,11 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
 
         function payrollRowHtml(r) {
             const e = r.emp;
-            const avatarBg = e.photo_url ? e.photo_url : `https://i.pravatar.cc/150?u=${e.id}`;
+            const avatarBg = e.photo_url || '';
             const baseCell = r.base > 0 ? fmtMoney(r.base)
                 : `<a onclick="openEditModal('employees','${e.id}')" style="color:var(--warning); cursor:pointer; font-weight:600;">Set salary</a>`;
             return `<tr>
-                <td><div class="emp-cell"><div class="emp-avatar" style="background:url('${escapeHtml(avatarBg)}') center/cover;"></div>
+                <td><div class="emp-cell"><div class="emp-avatar" style="${avatarBg ? `background:url('${escapeHtml(avatarBg)}') center/cover;` : 'background:#334155;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;'}">${avatarBg ? '' : escapeHtml(String(e.name || '?').trim().charAt(0).toUpperCase())}</div>
                     <div><div class="emp-name">${escapeHtml(e.name)}</div><div class="emp-role">${escapeHtml(e.role || '')}</div></div></div></td>
                 <td class="pay-num">${baseCell}</td>
                 <td class="pay-num">${r.W}</td>
@@ -6686,6 +6686,7 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
         async function recordInvoicePayment(id) {
             const row = (moduleCache.invoices || []).find(r => String(r.id) === String(id));
             if (!row) return;
+            if (row.project_id) { fzPayModal(id); return; }
             const total = Number(row.amount) || 0;
             const paidSoFar = Number(row.amount_paid) || 0;
             const balance = Math.max(0, total - paidSoFar);
@@ -8949,7 +8950,7 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
 
                 items.forEach(t => {
                     const emp = emps.find(e => String(e.id) === String(t.assignee_id));
-                    const photo = (emp && emp.photo_url) || `https://i.pravatar.cc/60?u=${t.assignee_id || t.assignee_email || t.id}`;
+                    const photo = (emp && emp.photo_url) || '';
                     const [pBg, pFg] = PRIORITY_STYLE[t.priority] || PRIORITY_STYLE.Medium;
                     const days = t.status === 'done' ? null : daysUntil(t.due_date);
                     const dueColor = days !== null && days < 0 ? 'var(--danger)' : (days !== null && days <= 1 ? 'var(--warning)' : 'var(--text-muted)');
@@ -8970,7 +8971,7 @@ background-image:repeating-linear-gradient(180deg,transparent 0 10px,rgba(120,12
                             <span class="kanban-tag" style="background:${pBg}; color:${pFg};">${escapeHtml(t.priority)}</span>
                             <span class="task-due" style="color:${dueColor};">${escapeHtml(dueText)}</span>
                         </div>
-                        <div class="task-assignee"><div class="mini-avatar" style="background-image:url('${escapeHtml(photo)}');"></div><span>${escapeHtml(t.assignee_name || 'Unassigned')}</span></div>`;
+                        <div class="task-assignee">${photo ? `<div class="mini-avatar" style="background-image:url('${escapeHtml(photo)}');"></div>` : `<div class="mini-avatar" style="background:#334155;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">${t.assignee_name ? escapeHtml(String(t.assignee_name).trim().charAt(0).toUpperCase()) : '<i class="fa-solid fa-user" style="font-size:10px;"></i>'}</div>`}<span>${escapeHtml(t.assignee_name || 'Unassigned')}</span></div>`;
                     card.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', t.id); card.classList.add('dragging'); });
                     card.addEventListener('dragend', () => card.classList.remove('dragging'));
                     zone.appendChild(card);
@@ -9806,8 +9807,27 @@ async function fzLoad() {
     }
     fzSetupError = ''; fzProjects = p.data || []; fzTodos = t.data || [];
     fzSettings = {}; (s.data || []).forEach(r => fzSettings[r.key] = r.value);
-    fzReady = true; fzRender();
+    fzReady = true; fzRender(); fzHealStuck();
 }
+const fzHealTried = new Set();
+async function fzHealStuck(force) {
+    for (const p of fzProjects) { if (['Paid', 'Completed', 'Invoiced'].includes(p.status) && !fzHealTried.has('t' + p.id)) { fzHealTried.add('t' + p.id); await fzCloseTasks(p); } }
+    for (const p of fzProjects) {
+        if (p.phase !== 'Awaiting Advance' || !p.advance_invoice_id || fzBusy.has('h' + p.id) || (!force && fzHealTried.has(p.id))) continue;
+        const inv = fzInv(p.advance_invoice_id);
+        if (!inv || !(Number(inv.amount) > 0) || Number(inv.amount_paid) < Number(inv.amount)) continue;
+        fzHealTried.add(p.id); fzBusy.add('h' + p.id);
+        try { await fzAdvancePaid(p, inv, Number(inv.amount_paid), 'recorded', !!force); await fzLoad(); loadModule('leads'); } finally { fzBusy.delete('h' + p.id); }
+    }
+}
+async function fzAssignTask(pid, kind) {
+    const p = fzProj(pid); if (!p) return;
+    if (!(moduleCache.employees || []).length) { showToast('No employees found. Add them in Employees first.', 'info'); return; }
+    const front = kind === 'frontend';
+    const who = await fzAutoTask(p, kind, front ? `Prototype (frontend only): ${p.name}` : `Backend: ${p.name}`, front ? `Build ONLY the frontend prototype for ${p.client}. No backend yet. ${p.requirement || ''}`.trim() : `Build the backend and connect it to the approved frontend. ${p.requirement || ''}`.trim(), front ? 7 : 30, true);
+    if (who) showToast((front ? 'Prototype' : 'Backend') + ' work assigned to ' + who);
+}
+function fzAssignBackend(pid) { return fzAssignTask(pid, 'backend'); }
 
 function fzRender() {
     const box = document.getElementById('fzProjects'); if (!box) return;
@@ -9830,6 +9850,8 @@ function fzRender() {
             p.phase === 'Prototype' ? `<button class="main" onclick="fzPrototypeApproved('${p.lead_id}')"><i class="fa-solid fa-circle-check"></i> Prototype approved</button>` : '',
             p.phase === 'Awaiting Advance' && p.advance_invoice_id ? `<button class="main" onclick="fzOpenInvoice('${p.advance_invoice_id}')"><i class="fa-solid fa-file-invoice"></i> Advance invoice</button>` : '',
             p.status === 'Active' && (!p.phase || p.phase === 'Development') ? `<button class="main" onclick="fzCompleteProject('${p.id}')"><i class="fa-solid fa-flag-checkered"></i> Complete and invoice</button>` : '',
+            p.status === 'Active' && p.phase === 'Development' ? `<button onclick="fzAssignTask('${p.id}','backend')"><i class="fa-solid fa-user-gear"></i> Assign backend</button>` : '',
+            p.status === 'Active' && p.phase === 'Prototype' ? `<button onclick="fzAssignTask('${p.id}','frontend')"><i class="fa-solid fa-user-gear"></i> Assign frontend</button>` : '',
             p.status === 'Completed' ? `<button class="main" onclick="fzCompleteProject('${p.id}')">Create invoice</button>` : '',
             inv ? `<button class="main" onclick="fzOpenInvoice('${inv.id}')"><i class="fa-solid fa-file-invoice"></i> ${escapeHtml(inv.invoice_no)}</button>` : '',
             p.whatsapp ? `<button onclick="window.open('https://wa.me/'+waDigits('${escapeHtml(p.whatsapp)}'),'_blank')"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i></button>` : '',
@@ -9905,6 +9927,7 @@ async function fzCompleteProject(pid) {
     const p = fzProj(pid); if (!p || fzBusy.has('c' + pid)) return;
     fzBusy.add('c' + pid);
     try {
+        fzCloseTasks(p);
         if (p.invoice_id && fzInv(p.invoice_id)) { fzOpenInvoice(p.invoice_id); return; }
         let amount = Number(p.amount) || 0;
         if (amount <= 0) {
@@ -9934,15 +9957,40 @@ async function fzCompleteProject(pid) {
 const FZ_PROTO_TODOS = ['UI / UX design', 'Frontend pages (HTML, CSS, JS)', 'Mobile responsive check', 'Demo link ready', 'Show prototype to client'];
 const FZ_BACK_TODOS = ['Database setup', 'Backend / API development', 'Connect frontend to backend', 'Testing and bug fixes', 'Deployment and handover'];
 function fzPickEmp(kind) {
-    const re = kind === 'frontend' ? /front|ui|ux|design|web/i : /back|server|api|database|full|python|node/i;
-    return (moduleCache.employees || []).filter(e => e.status !== 'On Leave').find(e => re.test((e.role || '') + ' ' + (e.dept || ''))) || null;
+    const act = (moduleCache.employees || []).filter(e => !/leave|inactive|resign|terminat/i.test(e.status || ''));
+    const txt = e => (e.role || '') + ' ' + (e.dept || '');
+    const FRONT = /front|ui|ux|design|web/i, BACK = /back|server|api|database|full|python|node|php|java|django|laravel/i, DEV = /develop|engineer|program|coder|software|tech/i;
+    if (kind === 'frontend') return act.find(e => FRONT.test(txt(e))) || act.find(e => DEV.test(txt(e))) || null;
+    return act.find(e => BACK.test(txt(e))) || act.find(e => DEV.test(txt(e)) && !FRONT.test(txt(e))) || act.find(e => DEV.test(txt(e))) || null;
 }
-async function fzAutoTask(p, kind, title, desc, days) {
-    const e = fzPickEmp(kind);
-    if (!e) return null;
-    const r = await sb.from('tasks').insert({ title, description: desc, project: p.name, priority: 'High', status: 'todo', due_date: addDays(todayISO(), days), assignee_id: e.id, assignee_email: e.email, assignee_name: e.name, updated_at: new Date().toISOString() });
-    if (r.error) { console.warn('auto task:', r.error.message); return null; }
-    if (typeof loadTasks === 'function') loadTasks(); return e.name;
+async function fzCloseTasks(p) {
+    if (!p || !p.name) return;
+    const r = await sb.from('tasks').update({ status: 'done', updated_at: new Date().toISOString() }).eq('project', p.name).neq('status', 'done');
+    if (r.error) { console.warn('close tasks:', r.error.message); return; }
+    if (typeof loadTasks === 'function') loadTasks();
+}
+function fzChooseEmp(kind, heading) {
+    return new Promise(resolve => {
+        if (!document.getElementById('fzEmpCss')) { const st = document.createElement('style'); st.id = 'fzEmpCss'; st.textContent = '#fzEmpOverlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:10001;display:flex;align-items:center;justify-content:center;padding:1rem}'; document.head.appendChild(st); }
+        document.getElementById('fzEmpOverlay')?.remove();
+        const ov = document.createElement('div'); ov.id = 'fzEmpOverlay';
+        const emps = (moduleCache.employees || []).filter(e => !/leave|inactive|resign|terminat/i.test(e.status || ''));
+        const pre = fzPickEmp(kind), done = v => { ov.remove(); resolve(v); };
+        const opts = emps.map(e => `<option value="${escapeHtml(String(e.id))}" ${pre && String(pre.id) === String(e.id) ? 'selected' : ''}>${escapeHtml(e.name)}${e.role ? ' — ' + escapeHtml(e.role) : ''}</option>`).join('');
+        ov.innerHTML = `<div class="fz-box"><h3 style="margin:0 0 .2rem;">${escapeHtml(heading)}</h3><div style="font-size:.8rem;color:var(--text-muted);">Select the employee who will do this work.</div>
+            <label>Employee</label><select id="fzEmpSel"><option value="">Leave unassigned</option>${opts}</select>
+            <div style="display:flex;gap:.5rem;margin-top:1rem;"><button class="btn-primary" id="fzEmpOk">Assign</button><button class="btn-primary" style="background:transparent;border:1px solid var(--border);" id="fzEmpSkip">Skip</button></div></div>`;
+        document.body.appendChild(ov);
+        document.getElementById('fzEmpOk').onclick = () => { const v = document.getElementById('fzEmpSel').value; done(emps.find(e => String(e.id) === v) || null); };
+        document.getElementById('fzEmpSkip').onclick = () => done(null);
+    });
+}
+async function fzAutoTask(p, kind, title, desc, days, ask) {
+    const e = ask ? await fzChooseEmp(kind, kind === 'frontend' ? 'Assign prototype (frontend) work' : 'Assign backend work') : fzPickEmp(kind);
+    const r = await sb.from('tasks').insert({ title, description: desc, project: p.name, priority: 'High', status: 'todo', due_date: addDays(todayISO(), days), assignee_id: e ? e.id : null, assignee_email: e ? e.email : null, assignee_name: e ? e.name : null, updated_at: new Date().toISOString() });
+    if (r.error) { console.warn('auto task:', r.error.message); showToast('Task not created: ' + r.error.message, 'info'); return null; }
+    if (typeof loadTasks === 'function') loadTasks();
+    return e ? e.name : null;
 }
 async function fzEnsureClient(l, pkg, amount) {
     if (!(moduleCache.clients || []).some(c => (c.name || '').toLowerCase() === (l.name || '').toLowerCase()))
@@ -9953,6 +10001,7 @@ function fzLeadBtn(leadId) {
     const b = (ic, col, fn, tip) => `<div class="icon-btn" style="width:32px;height:32px;box-shadow:none;color:${col};" onclick="${fn}" title="${tip}"><i class="fa-solid ${ic}"></i></div>`;
     if (!p) { const q = fzQuotes[String(leadId)]; return q && q.status === 'Accepted' ? b('fa-play', '#22d3ee', `fzStartPrototypeFor('${leadId}')`, 'Quote accepted: start the free prototype') : ''; }
     if (p.phase === 'Prototype') return b('fa-circle-check', '#16a34a', `fzPrototypeApproved('${leadId}')`, 'Client approved the prototype: create advance invoice');
+    if (p.phase === 'Awaiting Advance' && p.advance_invoice_id) { const iv = fzInv(p.advance_invoice_id); if (iv && Number(iv.amount) > 0 && Number(iv.amount_paid) >= Number(iv.amount)) return b('fa-code', '#16a34a', 'fzHealStuck(true)', 'Advance paid: start the backend work'); }
     if (p.phase === 'Awaiting Advance' && p.advance_invoice_id) return b('fa-indian-rupee-sign', '#f59e0b', `fzOpenInvoice('${p.advance_invoice_id}')`, 'Advance invoice: send / record payment');
     return '';
 }
@@ -9970,12 +10019,13 @@ async function fzStartPrototype(l, qrow) {
         const ins = await sb.from('projects').insert({ lead_id: l.id, name, client: l.name, whatsapp: l.whatsapp || null, email: l.email || null, package: pkg || null, amount, requirement: l.requirement || null, due_date: addDays(todayISO(), 7), phase: 'Prototype', adv_pct: pct, maint: Number(d.maint) || 0 }).select().single();
         if (ins.error) { if (ins.error.code !== '23505') showToast('Prototype project not created: ' + ins.error.message + ' (run prototype-flow-setup.sql once)', 'info'); return; }
         await sb.from('project_todos').insert(FZ_PROTO_TODOS.map((title, i) => ({ project_id: ins.data.id, title, sort: i })));
-        const who = await fzAutoTask(ins.data, 'frontend', `Prototype (frontend only): ${name}`, `Build ONLY the frontend prototype for ${l.name}. No backend yet. ${l.requirement || ''}`.trim(), 7);
         const patch = { stage: 'Prototype' }; if (!l.status || l.status === 'New') patch.status = 'Contacted';
         await sb.from('leads').update(patch).eq('id', l.id);
-        await fzLog(l.id, 'Proposal Sent', `Quotation accepted. Free prototype project created (frontend only, due ${fmtDate(addDays(todayISO(), 7))}). ${who ? 'Task assigned to ' + who + '.' : 'No frontend employee found, assign the task manually.'} Next: client approves prototype, then press Prototype approved.`);
+        await fzLog(l.id, 'Proposal Sent', `Quotation accepted. Free prototype project created (frontend only, due ${fmtDate(addDays(todayISO(), 7))}). Next: client approves prototype, then press Prototype approved.`);
         showToast(`Prototype started for ${l.name}`);
         await fzLoad(); loadModule('leads');
+        const who = await fzAutoTask(ins.data, 'frontend', `Prototype (frontend only): ${name}`, `Build ONLY the frontend prototype for ${l.name}. No backend yet. ${l.requirement || ''}`.trim(), 7, true);
+        if (who) { showToast('Prototype work assigned to ' + who); fzLog(l.id, 'Proposal Sent', 'Prototype task assigned to ' + who + '.'); }
     } finally { fzBusy.delete('s' + l.id); }
 }
 /* 2. client OK'd the prototype -> advance invoice */
@@ -10001,11 +10051,13 @@ async function fzPrototypeApproved(leadId) {
     } finally { fzBusy.delete('a' + p.id); }
 }
 /* 3. advance received -> receipt (invoice turns PAID) + backend project assigned */
-async function fzAdvancePaid(p, inv, applied, mode) {
-    await sb.from('projects').update({ phase: 'Development', status: 'Active', due_date: addDays(todayISO(), 30) }).eq('id', p.id);
-    const sort = fzTodos.filter(t => String(t.project_id) === String(p.id)).length;
-    await sb.from('project_todos').insert(FZ_BACK_TODOS.map((title, i) => ({ project_id: p.id, title, sort: sort + i })));
-    const who = await fzAutoTask(p, 'backend', `Backend: ${p.name}`, `Prototype approved and advance received. Build the backend and connect it to the approved frontend. ${p.requirement || ''}`.trim(), 30);
+async function fzAdvancePaid(p, inv, applied, mode, ask) {
+    const up0 = await sb.from('projects').update({ phase: 'Development', status: 'Active', due_date: addDays(todayISO(), 30) }).eq('id', p.id);
+    if (up0.error) { showToast('Project not moved to backend: ' + up0.error.message, 'info'); return; }
+    const mine = fzTodos.filter(t => String(t.project_id) === String(p.id)), sort = mine.length;
+    if (!mine.some(t => t.title === FZ_BACK_TODOS[0])) await sb.from('project_todos').insert(FZ_BACK_TODOS.map((title, i) => ({ project_id: p.id, title, sort: sort + i })));
+    const who = await fzAutoTask(p, 'backend', `Backend: ${p.name}`, `Prototype approved and advance received. Build the backend and connect it to the approved frontend. ${p.requirement || ''}`.trim(), 30, ask);
+    showToast(who ? 'Backend work assigned to ' + who : 'Backend started, but no backend employee found. Task created unassigned: use Assign backend.', 'info');
     const l = (moduleCache.leads || []).find(x => String(x.id) === String(p.lead_id));
     await sb.from('leads').update({ stage: 'Advance Received', status: 'Converted' }).eq('id', p.lead_id);
     if (l) await fzEnsureClient(l, p.package, Number(p.amount) || 0);
@@ -10049,7 +10101,7 @@ function fzInvoiceHTML(inv) {
         <img src="${FZ_QLOGO}" style="position:absolute;left:40px;top:50px;width:230px;display:block;">
         <div style="position:absolute;left:44px;top:128px;font-size:10.5px;letter-spacing:2.4px;color:#cfe0ff;">Build smarter, <b style="color:#3b82f6;font-weight:600;">grow bigger.</b></div>
         <div style="position:absolute;right:36px;top:84px;color:#fff;">
-          <div style="font-size:${isPaid ? 28 : 36}px;font-weight:800;letter-spacing:2px;line-height:1;text-align:right;white-space:nowrap;">${isPaid ? 'PAYMENT RECEIPT' : 'INVOICE'}</div>
+          <div style="font-size:36px;font-weight:800;letter-spacing:2px;line-height:1;text-align:right;white-space:nowrap;">${isPaid ? 'RECEIPT' : 'INVOICE'}</div>
           <div style="margin-top:14px;font-size:11px;line-height:1.85;display:grid;grid-template-columns:auto auto;column-gap:16px;justify-content:end;">
             <span style="opacity:.8;">Invoice No:</span><b>${E(inv.invoice_no)}</b>
             <span style="opacity:.8;">Date:</span><b>${fmtDate(inv.invoice_date || inv.created_at)}</b>
@@ -10170,9 +10222,10 @@ async function fzRecordPayment(id) {
     const up = await sb.from('invoices').update({ amount_paid: newPaid, status: full ? 'Paid' : 'Partially Paid' }).eq('id', inv.id);
     if (up.error) { btn.disabled = false; btn.textContent = 'Save payment'; err.textContent = up.error.message; return; }
     if (proj && full && proj.phase === 'Awaiting Advance' && String(proj.advance_invoice_id) === String(inv.id)) {
-        await fzAdvancePaid(proj, inv, applied, mode);
+        await fzAdvancePaid(proj, inv, applied, mode, true);
     } else if (proj && full) {
         await sb.from('projects').update({ status: 'Paid', ...(proj.phase ? { phase: 'Completed' } : {}) }).eq('id', proj.id);
+        await fzCloseTasks(proj);
         if (proj.lead_id) await sb.from('leads').update({ stage: 'Won', status: 'Converted' }).eq('id', proj.lead_id);
         await fzLog(proj.lead_id, 'Won', `Payment received ${fmtMoney(applied)} (${mode}). Invoice ${inv.invoice_no} fully paid. Project closed. Income entry added to Cash/Bank.`);
     } else if (proj) {
