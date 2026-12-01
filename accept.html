@@ -93,7 +93,7 @@ function pagesHTML(d, accepted){
     <div style="font-size:11.5px;letter-spacing:2px;color:#9cc4ff;">Build smarter, <span style="color:#38bdf8;font-weight:700;">grow bigger.</span></div>
     <div style="margin-top:8px;font-size:10.5px;letter-spacing:.6px;color:#e2e8f0;padding:4px 16px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(255,255,255,.08);white-space:pre-line;">${E(company)}</div></div>`;
   const sigBox=`<div style="text-align:center;width:200px;"><img src="${E(sig)}" style="height:70px;max-width:180px;object-fit:contain;display:block;margin:0 auto;"><div style="border-top:1.5px solid #0f172a;padding-top:5px;font-weight:700;">${E(who)}</div><div style="font-size:10px;color:#64748b;">Authorised signatory</div></div>`;
-  const tick=t=>`<div style="display:flex;gap:9px;align-items:flex-start;padding:4px 0;"><span style="flex:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#22d3ee);display:flex;align-items:center;justify-content:center;margin-top:1px;"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size:12.5px;line-height:1.4;">${E(t)}</span></div>`;
+  const tick=(t,i)=>`<div style="display:flex;gap:11px;align-items:center;padding:7px 11px;background:#fff;border:1px solid #dcfce7;border-radius:10px;"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#34d399,#16a34a);box-shadow:0 0 0 3px #dcfce7;color:#fff;font-weight:800;font-size:12px;line-height:24px;text-align:center;">${i+1}</span><span style="font-size:12.5px;font-weight:600;line-height:1.35;color:#1e293b;">${E(t)}</span></div>`;
   const th=(t,al,w)=>`<th style="padding:9px 10px;font-size:10.5px;font-weight:700;letter-spacing:1px;color:#fff;text-align:${al};${w?'width:'+w+'px;':''}">${t}</th>`;
   const td='padding:9px 10px;border:1px solid #dbe5f7;font-size:12px;vertical-align:middle;';
   const itemRow=(n,title,sub,p,qty,tot)=>`<tr>
@@ -125,9 +125,9 @@ function pagesHTML(d, accepted){
         ${itemRow('01',d.title,d.requirement?String(d.requirement).slice(0,120):'',money(price),1,money(price))}
         ${maint?itemRow('02','Yearly maintenance',d.maintCovers?String(d.maintCovers).slice(0,130):'Per year, after delivery',money(maint),1,money(maint)+'<div style="font-size:9.5px;font-weight:600;color:#64748b;">per year</div>'):''}
         ${itemRow(maint?'03':'02','Free prototype','Working prototype built at no cost, no obligation','<b style="color:#0891b2;">FREE</b>',1,money(0))}
-        <tr><td colspan="5" style="padding:10px 14px 8px;border:1px solid #dbe5f7;background:#f5f8ff;">
-          <div style="${lab}margin-bottom:2px;">WHAT'S INCLUDED</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px;">${includes.map(tick).join('')}</div></td></tr>
+        <tr><td colspan="5" style="padding:12px 14px 12px;border:1px solid #dbe5f7;background:#f4f9f6;">
+          <div style="${lab}margin-bottom:9px;color:#15803d;">WHAT'S INCLUDED</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(${Math.ceil(includes.length/2)},auto);grid-auto-flow:column;column-gap:10px;row-gap:7px;">${includes.map(tick).join('')}</div></td></tr>
       </tbody></table>
     <div style="display:flex;justify-content:space-between;gap:26px;margin-top:16px;align-items:flex-start;">
       <div style="flex:1;min-width:0;">
@@ -137,7 +137,7 @@ function pagesHTML(d, accepted){
         <div style="font-size:13px;font-weight:800;margin-top:14px;letter-spacing:.3px;">THANK YOU FOR YOUR INTEREST IN FECZO.</div></div>
       <div style="width:250px;flex:none;border:1px solid #dbe5f7;">
         ${totRow('Project cost',money(price))}${totRow(`Advance (${pct}%)`,money(adv))}${totRow(`On completion (${100-pct}%)`,money(bal))}
-        <div style="display:flex;justify-content:space-between;padding:10px 14px;background:${BR};color:#fff;font-weight:800;font-size:14px;"><span>Total</span><span>${money(price)}</span></div></div></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 14px;background:${BR};color:#fff;font-weight:800;font-size:14px;"><span>Total</span><span>${money(price)}</span></div>${maint?`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#f5f3ff;font-size:11.5px;"><span style="color:#5b21b6;font-weight:700;">Yearly maintenance<div style="font-size:9.5px;font-weight:500;color:#7c6bb0;">billed after delivery</div></span><b style="color:#5b21b6;">${money(maint)} / year</b></div>`:''}</div></div>
     </div>
   <div style="height:100px;flex:none;position:relative;background:url('${FZ_QFT}') left top/100% 100% no-repeat;">
     <div style="position:absolute;left:40px;top:0;height:100px;width:390px;color:#fff;display:flex;gap:12px;align-items:center;"><div style="flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><div style="font-size:10px;font-weight:800;letter-spacing:1.5px;color:#a8d4ff;margin-bottom:3px;">CONTACT</div><div style="font-size:12px;line-height:1.55;white-space:pre-line;">${E(company)}</div></div></div>
@@ -145,14 +145,15 @@ function pagesHTML(d, accepted){
   </div>`;
 
   const steps=[
-    ['Free Prototype','We build a working prototype of your project at no cost.','FREE','#16a34a'],
-    ['Approve and Start',`Happy with it? Confirm on WhatsApp and pay ${pct}% advance.`,money(adv),'#2563eb'],
-    ['Development','We build your project and share progress on WhatsApp.','UPDATES','#0891b2'],
-    ['Delivery',`Project completed. Pay the remaining ${100-pct}% and we hand over everything.`,money(bal),'#0b1b4a']];
-  const stepRow=(s,i)=>`<div style="display:flex;gap:20px;align-items:center;padding-bottom:${i<steps.length-1?24:0}px;position:relative;">
-    <div style="flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#22d3ee);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #eaf2ff;position:relative;z-index:1;">${i+1}</div>
-    <div style="flex:1;"><div style="font-weight:800;font-size:17px;">${E(s[0])}</div><div style="font-size:12.5px;color:#64748b;line-height:1.5;margin-top:2px;">${E(s[1])}</div></div>
-    <div style="flex:none;min-width:92px;text-align:center;padding:7px 14px;border-radius:99px;background:${s[3]};color:#fff;font-weight:800;font-size:13px;letter-spacing:.6px;">${E(s[2])}</div></div>`;
+        ['Free Prototype','We build a working prototype of your project at no cost.','FREE','#15803d','#ecfdf5','NO COST'],
+        ['Approve and Start',`Happy with it? Confirm on WhatsApp and pay ${pct}% advance.`,money(adv),'#1d4ed8','#eff6ff',`ADVANCE ${pct}%`],
+        ['Development','We build your project and share progress on WhatsApp.','UPDATES','#0e7490','#ecfeff','PROGRESS'],
+        ['Delivery',`Project completed. Pay the remaining ${100-pct}% and we hand over everything.`,money(bal),'#0b1b4a','#eef2ff',`BALANCE ${100-pct}%`]];
+    if(maint) steps.push(['Yearly Maintenance',d.maintCovers?String(d.maintCovers).slice(0,110):'After delivery, yearly maintenance keeps your project secure, updated and running smoothly.',money(maint),'#6d28d9','#f5f3ff','PER YEAR']);
+    const stepRow=(s,i)=>`<div style="display:flex;gap:18px;align-items:center;margin-bottom:${i<steps.length-1?12:0}px;padding:13px 18px;background:#fff;border:1px solid #e3eaf7;border-radius:16px;box-shadow:0 2px 10px rgba(11,27,74,.07);">
+      <div style="flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0b1b4a,#2563eb);color:#fff;font-weight:800;font-size:19px;line-height:44px;text-align:center;box-shadow:0 0 0 5px #eaf1ff;">${i+1}</div>
+      <div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:16px;color:#0f172a;">${E(s[0])}</div><div style="font-size:12.5px;color:#64748b;line-height:1.5;margin-top:2px;">${E(s[1])}</div></div>
+      <div style="flex:none;min-width:108px;text-align:center;padding:8px 12px;border-radius:12px;background:${s[4]};"><div style="font-size:8.5px;font-weight:700;letter-spacing:1.4px;color:${s[3]};opacity:.75;">${E(s[5])}</div><div style="font-size:16px;font-weight:800;color:${s[3]};margin-top:2px;">${E(s[2])}</div></div></div>`;
   const ruleRow=(r,i)=>`<div style="display:flex;gap:10px;font-size:12px;line-height:1.55;color:#334155;padding:4px 0;"><b style="color:#2563eb;flex:none;width:18px;">${i+1}.</b><span>${E(r)}</span></div>`;
   const line='border-top:1px solid #94a3b8;padding-top:3px;';
   const acceptBox=accepted
@@ -171,8 +172,7 @@ function pagesHTML(d, accepted){
       <div style="display:flex;align-items:center;gap:10px;"><span style="width:36px;height:3px;border-radius:3px;background:linear-gradient(90deg,#2563eb,#22d3ee);"></span><span style="${lab}">HOW WE WORK</span></div>
       <div style="font-size:32px;font-weight:800;margin-top:10px;letter-spacing:-.5px;">Start free. <span style="color:#2563eb;">Pay as we go.</span></div>
       <div style="font-size:13px;color:#64748b;margin-top:5px;">You see the work before you pay anything.</div>
-      <div style="position:relative;margin-top:32px;">
-        <div style="position:absolute;left:22px;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,#2563eb,#22d3ee);opacity:.35;"></div>
+      <div style="position:relative;margin-top:26px;">
         ${steps.map(stepRow).join('')}</div>
       <div style="margin-top:34px;background:#f5f8ff;border:1px solid #e3eaf7;border-radius:16px;padding:16px 22px;">
         <div style="${lab}margin-bottom:4px;">COMPANY RULES</div>${rules.map(ruleRow).join('')}</div>
