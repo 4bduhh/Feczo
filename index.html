@@ -9807,7 +9807,7 @@ async function fzLoad() {
     }
     fzSetupError = ''; fzProjects = p.data || []; fzTodos = t.data || [];
     fzSettings = {}; (s.data || []).forEach(r => fzSettings[r.key] = r.value);
-    fzReady = true; fzRender(); fzHealStuck();
+    fzReady = true; fzRender(); fzHealStuck(); fzWarmLibs();
 }
 const fzHealTried = new Set();
 async function fzHealStuck(force) {
@@ -10358,12 +10358,14 @@ function fzqOv() {
 }
 
 /* ---------- step 1: details form ---------- */
-function fzQuote(id) {
+async function fzQuote(id) {
     const l = (moduleCache.leads || []).find(r => String(r.id) === String(id));
     if (!l) { showToast('Lead not loaded yet, try again', 'info'); return; }
-    const q = Object.assign(fzqDefaults(l), fzQLoad(l.id) || {});
+    const loc = fzQLoad(l.id), saved = loc || await fzqRemote(l.id);
+    const q = Object.assign(fzqDefaults(l), saved || {});
     q.rules = fzqRules();
     fzqCur = { lead: l, q };
+    if (!q.no) q.no = await fzqPickNo(l);
     fzqForm();
 }
 function fzqForm() {
@@ -10371,6 +10373,7 @@ function fzqForm() {
     ov.innerHTML = `<div class="fz-box" style="width:min(680px,100%);">
         <h3 style="margin:0 0 .15rem;">Create quotation</h3>
         <div style="font-size:.8rem;color:var(--text-muted);">For ${v(l.name)}${l.whatsapp ? ' · ' + v(l.whatsapp) : ''}</div>
+        <label>Quotation number</label><input id="fzqNo" value="${v(q.no)}">
         <label>Project title</label><input id="fzqTitle" value="${v(q.title)}">
         <div class="fzq-grid">
             <div><label>Project cost (₹)</label><input id="fzqPrice" type="number" value="${v(q.price)}"></div>
@@ -10389,11 +10392,26 @@ function fzqForm() {
         <div style="display:flex;gap:.5rem;margin-top:1rem;"><button class="btn-primary" onclick="fzqCreate()"><i class="fa-solid fa-file-pdf"></i> Create quotation</button><button class="btn-primary" style="background:transparent;border:1px solid var(--border);" onclick="document.getElementById('fzQOverlay').classList.remove('open')">Cancel</button></div></div>`;
     ov.classList.add('open');
 }
-function fzqAssignNo(q) {
-    const seq = (Number(fzSettings.quote_seq) || Number(localStorage.getItem('fzq_seq')) || 0) + 1;
-    fzSettings.quote_seq = String(seq); try { localStorage.setItem('fzq_seq', String(seq)); } catch (e) { }
-    q.no = `QT-${new Date().getFullYear()}-${String(seq).padStart(3, '0')}`; q.date = todayISO(); q.token = '';
-    sb.from('app_settings').upsert([{ key: 'quote_seq', value: String(seq) }]).then(() => { }, () => { });
+async function fzqPickNo(l, includeOwn) {
+    const yr = new Date().getFullYear(), live = new Set((moduleCache.leads || []).map(x => String(x.id))), used = new Set();
+    const take = no => { const m = /^QT-(\d{4})-(\d+)$/.exec(String(no || '')); if (m && Number(m[1]) === yr) used.add(Number(m[2])); };
+    try { const r = await sb.from('quotes').select('lead_id,quote_no'); (r.data || []).forEach(x => { if (live.has(String(x.lead_id)) && (includeOwn || String(x.lead_id) !== String(l.id))) take(x.quote_no); }); } catch (e) { }
+    (moduleCache.leads || []).forEach(x => { if (includeOwn || String(x.id) !== String(l.id)) { const o = fzQLoad(x.id); if (o) take(o.no); } });
+    let n = 1; while (used.has(n)) n++;
+    return `QT-${yr}-${String(n).padStart(3, '0')}`;
+}
+async function fzqAssignNo(q, includeOwn) {
+    q.no = await fzqPickNo(fzqCur.lead, includeOwn); q.date = todayISO(); q.token = '';
+}
+async function fzqRemote(leadId) {
+    try {
+        const r = await sb.from('quotes').select('token,quote_no,data').eq('lead_id', String(leadId)).order('created_at', { ascending: false }).limit(1);
+        const row = r.data && r.data[0]; if (!row) return null;
+        const d = row.data || {}, f = d.form || { title: d.title, price: d.price, maint: d.maint || '', maintCovers: d.maintCovers, includes: (d.includes || []).join('\n'), advPct: d.advPct, validDays: d.validDays, note: d.note };
+        const out = Object.assign({}, f, { no: row.quote_no, token: row.token, date: d.date || f.date });
+        Object.keys(out).forEach(k => out[k] === undefined && delete out[k]);
+        return out;
+    } catch (e) { return null; }
 }
 async function fzqEnsureLink() {
     const { lead: l, q } = fzqCur;
@@ -10404,13 +10422,19 @@ async function fzqEnsureLink() {
             if (ex.error) throw ex.error;
             if (ex.data && ex.data.status === 'Accepted') {
                 if (!confirm(`Quotation ${q.no} is already accepted by the client. Create a NEW quotation number and link for these changes?\n\nOK = new quotation, Cancel = keep the accepted one.`)) { q.link = fzqLink(q.token); await fzqMakeQr(q); return; }
-                fzqAssignNo(q);
+                await fzqAssignNo(q, true);
             }
         }
         if (!q.token) { const a = new Uint8Array(14); crypto.getRandomValues(a); q.token = Array.from(a, x => x.toString(36).padStart(2, '0')).join('').slice(0, 24); }
         const until = addDays(q.date || todayISO(), q.validDays || 15), price = Number(q.price) || 0;
-        const snap = { name: l.name, whatsapp: l.whatsapp || '', title: q.title, price, maint: Number(q.maint) || 0, maintCovers: q.maintCovers || '', includes: fzqLines(q.includes).slice(0, 14), advPct: Number(q.advPct) || 30, validDays: q.validDays, date: q.date, until, rules: fzqLines(q.rules).slice(0, 6), note: q.note || '', no: q.no, company: fzSettings.company_info || 'feczo.official@gmail.com' };
-        const r = await sb.from('quotes').upsert({ token: q.token, lead_id: String(l.id), quote_no: q.no, data: snap }, { onConflict: 'token' });
+        const snap = { name: l.name, whatsapp: l.whatsapp || '', title: q.title, price, maint: Number(q.maint) || 0, maintCovers: q.maintCovers || '', includes: fzqLines(q.includes).slice(0, 14), advPct: Number(q.advPct) || 30, validDays: q.validDays, date: q.date, until, rules: fzqLines(q.rules).slice(0, 6), note: q.note || '', no: q.no, form: { title: q.title, price: q.price, maint: q.maint, maintCovers: q.maintCovers, includes: q.includes, advPct: q.advPct, validDays: q.validDays, note: q.note, date: q.date }, company: fzSettings.company_info || 'feczo.official@gmail.com' };
+        let r = await sb.from('quotes').upsert({ token: q.token, lead_id: String(l.id), quote_no: q.no, data: snap }, { onConflict: 'token' });
+        if (r.error && r.error.code === '23505') {
+            const all = await sb.from('quotes').select('quote_no'); let mx = 0;
+            (all.data || []).forEach(x => { const m = /(\d+)$/.exec(x.quote_no || ''); if (m) mx = Math.max(mx, Number(m[1])); });
+            q.no = `QT-${new Date().getFullYear()}-${String(mx + 1).padStart(3, '0')}`; snap.no = q.no;
+            r = await sb.from('quotes').upsert({ token: q.token, lead_id: String(l.id), quote_no: q.no, data: snap }, { onConflict: 'token' });
+        }
         if (r.error) throw r.error;
         q.link = fzqLink(q.token);
         await fzqMakeQr(q);
@@ -10432,13 +10456,16 @@ async function fzqCreate() {
     q.price = Number(g('fzqPrice')); q.maint = Number(g('fzqMaint')) || '';
     q.advPct = Math.min(100, Math.max(1, Number(g('fzqPct')) || 30)); q.validDays = Math.max(1, Number(g('fzqDays')) || 15);
     q.includes = g('fzqInc'); q.maintCovers = g('fzqMc').trim(); q.note = g('fzqNote').trim(); q.rules = g('fzqRules');
+    const noIn = (document.getElementById('fzqNo') || {}).value; if (noIn && noIn.trim()) q.no = noIn.trim().toUpperCase();
     if (!(q.price > 0)) { err.textContent = 'Enter the project cost.'; return; }
     if (!fzqLines(q.includes).length) { err.textContent = 'Add at least one included point.'; return; }
     const url = g('fzqUrl').trim();
     if (!fzqIsLive(url)) {
         if (!confirm('The "Client accept page" is not a live website link (it is a local file or localhost), so the accept link and QR will NOT work on the client WhatsApp.\n\nDeploy accept.html first, then paste its https link in that box.\n\nOK = create the quotation anyway (without the link)\nCancel = go back and fix it')) { err.textContent = 'Paste the deployed https link of accept.html in "Client accept page".'; return; }
     } else if (url !== fzSettings.quote_accept_url) { fzSettings.quote_accept_url = url; sb.from('app_settings').upsert([{ key: 'quote_accept_url', value: url }]).then(() => { }, () => { }); }
-    if (!q.no) fzqAssignNo(q);
+    if (!q.no) await fzqAssignNo(q);
+    if (!q.date) q.date = todayISO();
+    fzqCur.prep = null;
     if (document.getElementById('fzqSaveRules').checked) {
         fzSettings.quote_rules = q.rules;
         sb.from('app_settings').upsert([{ key: 'quote_rules', value: q.rules }]).then(() => { }, () => { });
@@ -10454,7 +10481,7 @@ function fzqPreview() {
     const { lead: l, q } = fzqCur, ov = fzqOv(), sc = Math.min(1, (window.innerWidth - 32) / 794);
     ov.innerHTML = `<div style="margin:auto;max-width:100%;">
         <div class="fz-invbar">
-            <button class="wa" onclick="fzqShare('pdf')"><i class="fa-brands fa-whatsapp"></i> Send PDF on WhatsApp</button>
+            <button class="wa" id="fzqWaBtn" disabled style="opacity:.6" onclick="fzqShare('pdf')"><i class="fa-brands fa-whatsapp"></i> Preparing PDF...</button>
             <button onclick="fzqShare('img')"><i class="fa-solid fa-image"></i> Send as images</button>
             <button onclick="fzqDownload()"><i class="fa-solid fa-download"></i> PDF</button>
             ${q.link ? `<button onclick="fzqCopyLink()"><i class="fa-solid fa-link"></i> Copy link</button>` : ''}
@@ -10463,6 +10490,9 @@ function fzqPreview() {
         ${fzqPagesHTML(l, q).map(h => `<div style="width:${794 * sc}px;height:${1123 * sc}px;margin:0 auto 18px;"><div style="transform:scale(${sc});transform-origin:top left;width:794px;box-shadow:0 20px 60px rgba(0,0,0,.5);">${h}</div></div>`).join('')}</div>`;
     ov.classList.add('open');
     ov.scrollTop = 0;
+    const waBtn = () => document.getElementById('fzqWaBtn');
+    const fzqBtnReady = () => { const b = waBtn(); if (b) { b.disabled = false; b.style.opacity = ''; b.innerHTML = '<i class="fa-brands fa-whatsapp"></i> Send PDF on WhatsApp'; } };
+    fzqPrepare().then(fzqBtnReady, fzqBtnReady);
 }
 
 function fzqPagesHTML(l, q) {
@@ -10569,25 +10599,38 @@ function fzqPagesHTML(l, q) {
 }
 
 /* ---------- render to PDF / images ---------- */
-async function fzqRender(kind) {
-    if (!window.html2canvas) await fzLoadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
-    if (kind === 'pdf' && !window.jspdf) await fzLoadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
-    const { lead: l, q } = fzqCur;
-    const host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:-10000px;top:0;';
-    host.innerHTML = fzqPagesHTML(l, q).map(h => `<div>${h}</div>`).join(''); document.body.appendChild(host);
-    try {
-        await new Promise(r => setTimeout(r, 150));
-        const canvases = [];
-        for (const d of Array.from(host.children)) canvases.push(await window.html2canvas(d.firstElementChild, { scale: 2, backgroundColor: '#ffffff', useCORS: true }));
-        if (kind === 'pdf') {
+const FZ_LIB_H2C = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', FZ_LIB_PDF = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+let fzWarmed = false;
+function fzWarmLibs() {
+    if (fzWarmed) return; fzWarmed = true;
+    setTimeout(() => { if (!window.html2canvas) fzLoadScript(FZ_LIB_H2C).catch(() => { }); if (!window.jspdf) fzLoadScript(FZ_LIB_PDF).catch(() => { }); }, 2500);
+}
+function fzqSig() { const { lead: l, q } = fzqCur; return JSON.stringify([l.id, l.name, q.no, q.date, q.title, q.price, q.maint, q.maintCovers, q.includes, q.advPct, q.validDays, q.note, q.rules, q.link]); }
+function fzqPrepare() {
+    const sig = fzqSig();
+    if (fzqCur.prep && fzqCur.prepSig === sig) return fzqCur.prep;
+    const cur = fzqCur, { lead: l, q } = cur; cur.prepSig = sig; cur.prepDone = null; cur.files_pdf = null; cur.files_img = null;
+    cur.prep = (async () => {
+        if (!window.html2canvas) await fzLoadScript(FZ_LIB_H2C);
+        if (!window.jspdf) await fzLoadScript(FZ_LIB_PDF);
+        const host = document.createElement('div');
+        host.style.cssText = 'position:fixed;left:-10000px;top:0;';
+        host.innerHTML = fzqPagesHTML(l, q).map(h => `<div>${h}</div>`).join(''); document.body.appendChild(host);
+        try {
+            await new Promise(r => setTimeout(r, 150));
+            const canvases = [];
+            for (const d of Array.from(host.children)) canvases.push(await window.html2canvas(d.firstElementChild, { scale: 2, backgroundColor: '#ffffff', useCORS: true }));
             const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
             canvases.forEach((c, i) => { if (i) pdf.addPage(); pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297); });
-            return [pdf.output('blob')];
-        }
-        return await Promise.all(canvases.map(c => new Promise(res => c.toBlob(res, 'image/jpeg', 0.92))));
-    } finally { host.remove(); }
+            const img = await Promise.all(canvases.map(c => new Promise(res => c.toBlob(res, 'image/jpeg', 0.92))));
+            return { pdf: pdf.output('blob'), img };
+        } finally { host.remove(); }
+    })();
+    cur.prep.then(r => { if (cur.prepSig === sig) cur.prepDone = r; }, () => { });
+    cur.prep.catch(() => { if (cur.prepSig === sig) { cur.prep = null; } });
+    return cur.prep;
 }
+async function fzqRender(kind) { const p = await fzqPrepare(); return kind === 'pdf' ? [p.pdf] : p.img; }
 function fzqCopyLink() {
     const t = fzqCur.q.link;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => showToast('Accept link copied'), () => window.prompt('Copy this link:', t));
@@ -10632,17 +10675,35 @@ async function fzqShare(kind) {
     const num = waDigits(l.whatsapp);
     if (!num) { showToast('This lead has no WhatsApp number.', 'info'); return; }
     if (!fzqIsLive(q.link)) showToast('No live accept link in this message. Deploy accept.html, paste its https link in Edit > Client accept page, then Create quotation again.', 'info');
-    const native = FZQ_IS_MOBILE && navigator.share && navigator.canShare;
+    // MOBILE one-tap: files are already built, so call share() immediately while the tap is still valid
+    if (FZQ_IS_MOBILE && navigator.share && navigator.canShare) {
+        const c = fzqCur;
+        if (c.prep && !c.prepDone && c.prepSig === fzqSig()) { showToast('Still preparing, tap again in a moment', 'info'); return; }
+        if (c.prepDone && c.prepSig === fzqSig()) {
+            const k = 'files_' + kind;
+            if (!c[k]) c[k] = fzqMakeFiles(kind === 'pdf' ? [c.prepDone.pdf] : c.prepDone.img, kind);
+            const f = c[k];
+            if (navigator.canShare({ files: f })) {
+                navigator.share({ files: f, text: msg, title: 'Feczo Quotation' }).then(() => fzqMarkSent()).catch(e => {
+                    if (e && e.name === 'AbortError') return;
+                    if (e && e.name === 'NotAllowedError') { showToast('Tap once more to share', 'info'); return; }
+                    fzqShareFallback(f, msg);
+                });
+                return;
+            }
+        }
+    }
+    let native = false; try { native = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.pdf', { type: 'application/pdf' })] })); } catch (e) { }
     // desktop / browsers without file sharing: open the customer's chat inside the tap so it is not blocked
     let win = null; if (!native) { try { win = window.open('', '_blank'); } catch (e) { } }
     try {
-        showToast('Preparing quotation...', 'info');
+        if (!(fzqCur.prep && fzqCur.prepSig === fzqSig())) showToast('Preparing quotation...', 'info');
         const files = fzqMakeFiles(await fzqRender(kind), kind);
         if (native && navigator.canShare({ files })) {
             try { await navigator.share({ files, text: msg, title: 'Feczo Quotation' }); await fzqMarkSent(); return; }
             catch (e) {
                 if (e && e.name === 'AbortError') return;
-                if (e && e.name === 'NotAllowedError') { fzqShareNowBtn(files, msg); return; }   // browser wants a fresh tap after the long render
+                if (e && e.name === 'NotAllowedError') { showToast('Tap once more to share', 'info'); return; }   // browser wants a fresh tap after the long render
                 await fzqShareFallback(files, msg); return;
             }
         }
