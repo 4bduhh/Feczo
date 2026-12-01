@@ -36,6 +36,9 @@ button.go:disabled{opacity:.55}
 .ok{text-align:center;padding:6px 0}
 .ok .big{width:60px;height:60px;border-radius:50%;background:#16a34a;margin:0 auto 10px;position:relative}
 .ok .big:after{content:"";position:absolute;left:22px;top:11px;width:14px;height:28px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
+.dl{margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#0b1b4a,#2563eb);color:#fff;border:0;border-radius:14px;padding:14px 26px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 22px rgba(37,99,235,.35);min-width:220px}
+.dl:disabled{opacity:.7;cursor:default}
+.dl svg{flex:none}
 .print{margin-top:12px;background:none;border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer;color:var(--navy)}
 @media print{
   @page{size:A4;margin:0}
@@ -201,12 +204,13 @@ function render(){
   root.innerHTML=pages+(accepted?acceptedHTML():expired?`<div class="accept" style="border-color:#f59e0b"><h2>This quotation has expired</h2><div class="sub">Please contact Feczo and we will send you an updated quotation.</div></div>`:formHTML());
   fit();
   if(!accepted && !expired) initPad();
+  if(accepted) warmLibs();
 }
 function acceptedHTML(){
-  return `<div class="accept"><div class="ok"><div class="big"></div><h2 style="margin:0 0 4px">Quotation accepted</h2>
+  return `<div class="accept" id="acc"><div class="ok"><div class="big"></div><h2 style="margin:0 0 4px">Quotation accepted</h2>
     <div class="sub">Accepted by <b style="color:#0f172a">${E(Q.accepted_name)}</b><br>${E(when(Q.accepted_at))}</div>
     <div class="sub" style="margin-top:12px">Next step: we start your <b style="color:#0f172a">free prototype</b>. We will update you on WhatsApp.</div>
-    <button class="print" onclick="window.print()">Save / print a copy</button></div></div>`;
+    <button class="dl" id="dlpdf" onclick="dlPdf()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>Download PDF</span></button></div></div>`;
 }
 function formHTML(){
   return `<div class="accept" id="acc"><h2>Accept this quotation</h2><div class="sub">Type your name and sign with your finger. Nothing is charged now. We build your free prototype first.</div>
@@ -230,6 +234,32 @@ function initPad(){
   $('#clr').onclick=()=>{x.clearRect(0,0,c.width,c.height);ink=false;$('#hint').style.display='';};
   $('#go').onclick=submit;
 }
+const H2C_URL='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', PDF_URL='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+function loadScript(src){return new Promise((res,rej)=>{const t=document.createElement('script');t.src=src;t.onload=res;t.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(t);});}
+async function pdfLibs(){ if(!window.html2canvas) await loadScript(H2C_URL); if(!window.jspdf) await loadScript(PDF_URL); }
+function warmLibs(){ setTimeout(()=>pdfLibs().catch(()=>{}),400); }
+async function dlPdf(){
+  const b=document.getElementById('dlpdf'); if(!b||b.disabled) return;
+  const lab=b.querySelector('span'), old=lab.textContent; b.disabled=true; lab.textContent='Preparing PDF...';
+  let host;
+  try{
+    await pdfLibs();
+    host=document.createElement('div'); host.style.cssText='position:fixed;left:-10000px;top:0;';
+    host.innerHTML=pagesHTML(Q.data||{},true).map(h=>`<div>${h}</div>`).join(''); document.body.appendChild(host);
+    if(document.fonts&&document.fonts.ready){ try{ await document.fonts.ready; }catch(e){} }
+    await new Promise(r=>setTimeout(r,250));
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}), kids=Array.from(host.children);
+    for(let i=0;i<kids.length;i++){
+      const c=await window.html2canvas(kids[i].firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true});
+      if(i) pdf.addPage(); pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
+    }
+    const blob=pdf.output('blob'), nm=String(Q.accepted_name||'Client').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='Feczo-Quotation-'+(Q.quote_no||'')+'-'+nm+'.pdf'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),15000);
+  }catch(e){ alert('Could not create the PDF. Please check your internet and try again.'); }
+  finally{ if(host) host.remove(); b.disabled=false; lab.textContent=old; }
+}
 async function submit(){
   const er=$('#er'), name=$('#nm').value.trim(); er.textContent='';
   if(name.length<2) return er.textContent='Please type your full name.';
@@ -245,7 +275,7 @@ async function submit(){
     if(r==='already'||r==='expired') setTimeout(init,1200);
     return;
   }
-  const f=await sb.rpc('get_quote',{p_token:token}); if(f.data){Q=f.data;} render(); window.scrollTo({top:0,behavior:'smooth'});
+  const f=await sb.rpc('get_quote',{p_token:token}); if(f.data){Q=f.data;} const y=window.scrollY; render(); window.scrollTo(0,y); requestAnimationFrame(()=>{const a=document.getElementById('acc'); if(a) a.scrollIntoView({behavior:'smooth',block:'center'});});
 }
 init();
 </script>
