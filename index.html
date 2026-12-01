@@ -9856,7 +9856,8 @@ function fzRender() {
             inv ? `<button class="main" onclick="fzOpenInvoice('${inv.id}')"><i class="fa-solid fa-file-invoice"></i> ${escapeHtml(inv.invoice_no)}</button>` : '',
             p.whatsapp ? `<button onclick="window.open('https://wa.me/'+waDigits('${escapeHtml(p.whatsapp)}'),'_blank')"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i></button>` : '',
             ['Paid', 'Invoiced', 'Completed'].includes(p.status) && !mntHasPlanFor(p) ? `<button class="main" onclick="mntFromProjectId('${p.id}')"><i class="fa-solid fa-screwdriver-wrench"></i> Add maintenance</button>` : '',
-            p.status === 'Active' ? `<button onclick="fzCancelProject('${p.id}')" title="Hide this project">Cancel</button>` : ''
+            p.status === 'Active' ? `<button onclick="fzCancelProject('${p.id}')" title="Hide this project">Cancel</button>` : '',
+            `<button onclick="fzDeleteProject('${p.id}')" title="Delete this project permanently" style="color:#ef4444;"><i class="fa-solid fa-trash"></i> Delete</button>`
         ].join('');
         return `<div class="glass-card fz-pc"><div style="display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start;"><div><h4>${escapeHtml(p.name)}</h4><div class="sub">${escapeHtml(p.client)}${p.due_date ? ' · due ' + fmtDate(p.due_date) : ''}</div></div><span class="status-badge ${badge}">${escapeHtml(p.phase && p.status === 'Active' ? p.phase : p.status)}</span></div>
             <div class="sub" style="margin-top:.5rem;">Project value <b style="color:inherit;">${fmtMoney(p.amount)}</b></div>
@@ -9873,6 +9874,7 @@ async function fzSyncLeads() {
     for (const l of (moduleCache.leads || [])) {
         if (!(l.stage === 'Won' || l.status === 'Converted')) continue;
         if (fzProjects.some(p => String(p.lead_id) === String(l.id))) continue;
+        try { if (JSON.parse(localStorage.getItem('fz_deleted_leads') || '[]').includes(String(l.id))) continue; } catch (e) {}
         if (fzBusy.has(l.id)) continue;
         fzBusy.add(l.id);
         try { await fzCreateProject(l); } finally { fzBusy.delete(l.id); }
@@ -9917,6 +9919,20 @@ async function fzAddTodo(pid) {
     await fzLoad();
 }
 async function fzDelTodo(id) { await sb.from('project_todos').delete().eq('id', id); await fzLoad(); }
+async function fzDeleteProject(id) {
+    const p = fzProj(id); if (!p) return;
+    const invs = (moduleCache.invoices || []).filter(i => String(i.project_id) === String(id));
+    if (!confirm(`Delete "${p.name}" permanently?\n\nThis removes the project, its to-do list and its tasks in Tasks board.${invs.length ? '\nInvoices (' + invs.map(i => i.invoice_no).join(', ') + ') are kept as accounting records.' : ''}\n\nThis cannot be undone.`)) return;
+    const t1 = await sb.from('project_todos').delete().eq('project_id', id);
+    if (t1.error) { showToast('Could not delete to-dos: ' + t1.error.message, 'info'); return; }
+    await sb.from('tasks').delete().eq('project', p.name);
+    const r = await sb.from('projects').delete().eq('id', id);
+    if (r.error) { showToast('Could not delete project: ' + r.error.message + ' (an invoice may still be linked to it)', 'info'); return; }
+    try { if (p.lead_id) { const a = JSON.parse(localStorage.getItem('fz_deleted_leads') || '[]'); a.push(String(p.lead_id)); localStorage.setItem('fz_deleted_leads', JSON.stringify(a)); } } catch (e) {}
+    showToast('Project deleted');
+    if (typeof loadTasks === 'function') loadTasks();
+    await fzLoad(); loadModule('leads');
+}
 async function fzCancelProject(id) {
     if (!confirm('Cancel and hide this project? The lead stays in CRM.')) return;
     await sb.from('projects').update({ status: 'Cancelled' }).eq('id', id); await fzLoad();
